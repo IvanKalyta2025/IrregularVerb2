@@ -1,0 +1,254 @@
+{
+  "begin": {
+    "TotalAttempts": 2,
+    "Correct": 1,
+    "Errors": 1,
+    "Streak": 1
+  },
+  "buy": {
+    "TotalAttempts": 4,
+    "Correct": 2,
+    "Errors": 2,
+    "Streak": 2
+  },
+  "build": {
+    "TotalAttempts": 2,
+    "Correct": 1,
+    "Errors": 1,
+    "Streak": 1
+  },
+  "go": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "cost": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "know": {
+    "TotalAttempts": 10,
+    "Correct": 4,
+    "Errors": 6,
+    "Streak": 1
+  },
+  "lie": {
+    "TotalAttempts": 2,
+    "Correct": 1,
+    "Errors": 1,
+    "Streak": 1
+  },
+  "bring": {
+    "TotalAttempts": 2,
+    "Correct": 1,
+    "Errors": 1,
+    "Streak": 1
+  },
+  "hear": {
+    "TotalAttempts": 2,
+    "Correct": 1,
+    "Errors": 1,
+    "Streak": 1
+  },
+  "tell": {
+    "TotalAttempts": 2,
+    "Correct": 1,
+    "Errors": 1,
+    "Streak": 1
+  },
+  "choose": {
+    "TotalAttempts": 5,
+    "Correct": 3,
+    "Errors": 2,
+    "Streak": 1
+  },
+  "find": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "leave": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "win": {
+    "TotalAttempts": 2,
+    "Correct": 1,
+    "Errors": 1,
+    "Streak": 1
+  },
+  "mean": {
+    "TotalAttempts": 3,
+    "Correct": 2,
+    "Errors": 1,
+    "Streak": 2
+  },
+  "cut": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "say": {
+    "TotalAttempts": 2,
+    "Correct": 1,
+    "Errors": 1,
+    "Streak": 1
+  },
+  "see": {
+    "TotalAttempts": 2,
+    "Correct": 1,
+    "Errors": 1,
+    "Streak": 1
+  },
+  "think": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "write": {
+    "TotalAttempts": 2,
+    "Correct": 1,
+    "Errors": 1,
+    "Streak": 1
+  },
+  "teach": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "make": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "draw": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "lead": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "run": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "give": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "keep": {
+    "TotalAttempts": 2,
+    "Correct": 2,
+    "Errors": 0,
+    "Streak": 2
+  },
+  "drive": {
+    "TotalAttempts": 2,
+    "Correct": 2,
+    "Errors": 0,
+    "Streak": 2
+  },
+  "lose": {
+    "TotalAttempts": 2,
+    "Correct": 2,
+    "Errors": 0,
+    "Streak": 2
+  },
+  "feel": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "understand": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "pay": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "hold": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "eat": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "let": {
+    "TotalAttempts": 2,
+    "Correct": 2,
+    "Errors": 0,
+    "Streak": 2
+  },
+  "take": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "send": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "stand": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "sell": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "break": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "do": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "set": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  }
+}

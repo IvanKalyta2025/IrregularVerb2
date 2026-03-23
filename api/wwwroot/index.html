@@ -1,0 +1,1838 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Irregular Verbs Trainer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #07070f;
+        --surface: #0f0f1c;
+        --card: #161626;
+        --border: #252540;
+        --accent: #7c6dfa;
+        --a2: #f857a6;
+        --green: #39e8a0;
+        --red: #ff5c7c;
+        --yellow: #ffd166;
+        --blue: #5bc4fa;
+        --text: #e8e8f8;
+        --muted: #5a5a7a;
+        --mono: "Space Mono", monospace;
+        --sans: "Syne", sans-serif;
+        --r: 14px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(124, 109, 250, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(124, 109, 250, 0.03) 1px, transparent 1px);
+        background-size: 48px 48px;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .wrap {
+        position: relative;
+        z-index: 1;
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 20px 16px 80px;
+      }
+
+      .xp-bar-wrap {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--r);
+        padding: 12px 18px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+      .level-badge {
+        background: linear-gradient(135deg, var(--accent), var(--a2));
+        color: #fff;
+        font-weight: 900;
+        font-size: 0.85rem;
+        padding: 6px 12px;
+        border-radius: 8px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .xp-track {
+        flex: 1;
+        height: 10px;
+        background: var(--border);
+        border-radius: 99px;
+        overflow: hidden;
+      }
+      .xp-fill {
+        height: 100%;
+        border-radius: 99px;
+        background: linear-gradient(90deg, var(--accent), var(--a2));
+        transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .xp-text {
+        font-size: 0.75rem;
+        color: var(--muted);
+        white-space: nowrap;
+        font-family: var(--mono);
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .logo {
+        font-size: 1.25rem;
+        font-weight: 900;
+        letter-spacing: -1px;
+      }
+      .logo span {
+        color: var(--accent);
+      }
+      .nav-tabs {
+        display: flex;
+        gap: 3px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 3px;
+      }
+      .tab-btn {
+        background: none;
+        border: none;
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 7px 14px;
+        border-radius: 7px;
+        cursor: pointer;
+        transition: all 0.15s;
+        letter-spacing: 0.3px;
+      }
+      .tab-btn.active {
+        background: var(--accent);
+        color: #fff;
+      }
+      .tab-btn:hover:not(.active) {
+        color: var(--text);
+        background: var(--border);
+      }
+
+      .page {
+        display: none;
+      }
+      .page.active {
+        display: block;
+      }
+
+      .mini-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .sc {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--r);
+        padding: 12px 10px;
+        text-align: center;
+      }
+      .sv {
+        font-size: 1.7rem;
+        font-weight: 900;
+        line-height: 1;
+        margin-bottom: 2px;
+      }
+      .sv.g {
+        color: var(--green);
+      }
+      .sv.r {
+        color: var(--red);
+      }
+      .sv.y {
+        color: var(--yellow);
+      }
+      .sv.p {
+        color: var(--accent);
+      }
+      .sl {
+        font-size: 0.65rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 700;
+      }
+
+      .practice-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 30px 32px;
+        margin-bottom: 14px;
+        position: relative;
+        overflow: hidden;
+      }
+      .practice-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--accent), var(--a2));
+      }
+
+      .new-banner {
+        background: linear-gradient(
+          135deg,
+          rgba(124, 109, 250, 0.15),
+          rgba(248, 87, 166, 0.1)
+        );
+        border: 1px solid rgba(124, 109, 250, 0.3);
+        border-radius: 10px;
+        padding: 10px 16px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.85rem;
+      }
+      .new-badge {
+        background: var(--accent);
+        color: #fff;
+        font-size: 0.65rem;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 5px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .show-me-panel {
+        background: rgba(57, 232, 160, 0.06);
+        border: 1px solid rgba(57, 232, 160, 0.2);
+        border-radius: 12px;
+        padding: 18px 20px;
+        margin-bottom: 20px;
+        display: none;
+      }
+      .show-me-panel.visible {
+        display: block;
+      }
+      .show-me-label {
+        font-size: 0.65rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 10px;
+        font-weight: 700;
+      }
+      .show-me-forms {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .show-me-form {
+        text-align: center;
+      }
+      .show-me-tag {
+        font-size: 0.65rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 4px;
+      }
+      .show-me-word {
+        font-family: var(--mono);
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--green);
+      }
+
+      .verb-display {
+        text-align: center;
+        margin-bottom: 24px;
+      }
+      .verb-label {
+        font-size: 0.65rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .verb-main {
+        font-size: 3.5rem;
+        font-weight: 900;
+        color: #fff;
+        letter-spacing: -2px;
+        line-height: 1;
+        margin-bottom: 12px;
+      }
+
+      /* TTS */
+      .speak-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+      .speak-btn {
+        background: none;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        border-radius: 8px;
+        padding: 5px 12px;
+        cursor: pointer;
+        font-size: 0.75rem;
+        transition: all 0.15s;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-family: var(--sans);
+        font-weight: 700;
+        letter-spacing: 0.3px;
+      }
+      .speak-btn:hover,
+      .speak-btn:focus {
+        border-color: var(--blue);
+        color: var(--blue);
+        outline: none;
+      }
+      .speak-btn.speaking {
+        border-color: var(--blue);
+        color: var(--blue);
+        background: rgba(91, 196, 250, 0.1);
+        animation: spkpulse 0.9s ease infinite;
+      }
+      @keyframes spkpulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.55;
+        }
+      }
+      .autoplay-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        font-size: 0.72rem;
+        color: var(--muted);
+        margin-bottom: 8px;
+        cursor: pointer;
+      }
+      .autoplay-wrap input {
+        accent-color: var(--accent);
+        cursor: pointer;
+        width: 14px;
+        height: 14px;
+      }
+
+      .streak-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.78rem;
+        color: var(--yellow);
+        font-family: var(--mono);
+        background: rgba(255, 209, 102, 0.08);
+        border: 1px solid rgba(255, 209, 102, 0.2);
+        padding: 3px 10px;
+        border-radius: 20px;
+      }
+
+      .inputs-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+      .input-group label {
+        display: block;
+        font-size: 0.65rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-weight: 700;
+        margin-bottom: 7px;
+      }
+      .input-wrap {
+        position: relative;
+      }
+      .input-group input {
+        width: 100%;
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 60px 12px 14px;
+        color: var(--text);
+        font-family: var(--mono);
+        font-size: 1rem;
+        outline: none;
+        transition:
+          border-color 0.15s,
+          box-shadow 0.15s;
+      }
+      .input-group input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(124, 109, 250, 0.15);
+      }
+      .input-group input.correct {
+        border-color: var(--green);
+        background: rgba(57, 232, 160, 0.05);
+      }
+      .input-group input.wrong {
+        border-color: var(--red);
+        background: rgba(255, 92, 124, 0.05);
+      }
+      .hint-btn {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.62rem;
+        font-family: var(--sans);
+        font-weight: 700;
+        padding: 3px 6px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.15s;
+        letter-spacing: 0.3px;
+        text-transform: uppercase;
+      }
+      .hint-btn:hover {
+        border-color: var(--yellow);
+        color: var(--yellow);
+      }
+      .hint-btn.depleted {
+        opacity: 0.3;
+        pointer-events: none;
+      }
+      .hint-cost {
+        font-size: 0.65rem;
+        color: var(--yellow);
+        margin-top: 4px;
+        height: 14px;
+        font-family: var(--mono);
+      }
+
+      .btn-row {
+        display: flex;
+        gap: 10px;
+      }
+      .btn {
+        flex: 1;
+        border: none;
+        border-radius: 10px;
+        padding: 13px 20px;
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        font-weight: 800;
+        cursor: pointer;
+        transition: all 0.15s;
+        letter-spacing: 0.3px;
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent), var(--a2));
+        color: #fff;
+      }
+      .btn-primary:hover {
+        filter: brightness(1.1);
+        transform: translateY(-1px);
+      }
+      .btn-ghost {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--muted);
+      }
+      .btn-ghost:hover {
+        color: var(--text);
+        border-color: var(--accent);
+      }
+      .btn-show {
+        background: rgba(57, 232, 160, 0.1);
+        border: 1px solid rgba(57, 232, 160, 0.3);
+        color: var(--green);
+        font-family: var(--sans);
+        font-size: 0.78rem;
+        font-weight: 700;
+        border-radius: 8px;
+        padding: 7px 14px;
+        cursor: pointer;
+        margin-bottom: 14px;
+        display: block;
+        width: 100%;
+        transition: all 0.15s;
+        letter-spacing: 0.3px;
+      }
+      .btn-show:hover {
+        background: rgba(57, 232, 160, 0.18);
+      }
+
+      .feedback {
+        border-radius: 12px;
+        padding: 14px 18px;
+        margin-bottom: 14px;
+        display: none;
+        animation: slideDown 0.2s ease;
+      }
+      .feedback.show {
+        display: block;
+      }
+      .feedback.ok {
+        background: rgba(57, 232, 160, 0.08);
+        border: 1px solid rgba(57, 232, 160, 0.25);
+      }
+      .feedback.bad {
+        background: rgba(255, 92, 124, 0.08);
+        border: 1px solid rgba(255, 92, 124, 0.25);
+      }
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .fb-title {
+        font-weight: 800;
+        font-size: 0.95rem;
+        margin-bottom: 5px;
+      }
+      .feedback.ok .fb-title {
+        color: var(--green);
+      }
+      .feedback.bad .fb-title {
+        color: var(--red);
+      }
+      .fb-forms {
+        font-family: var(--mono);
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .fb-forms b {
+        color: var(--text);
+        font-weight: 400;
+      }
+      .fb-xp {
+        font-size: 0.8rem;
+        color: var(--yellow);
+        margin-top: 6px;
+        font-family: var(--mono);
+      }
+      .fb-speak {
+        margin-top: 10px;
+      }
+      .fb-speak-btn {
+        background: rgba(91, 196, 250, 0.08);
+        border: 1px solid rgba(91, 196, 250, 0.25);
+        color: var(--blue);
+        border-radius: 8px;
+        padding: 5px 14px;
+        cursor: pointer;
+        font-size: 0.75rem;
+        font-family: var(--sans);
+        font-weight: 700;
+        transition: all 0.15s;
+      }
+      .fb-speak-btn:hover {
+        background: rgba(91, 196, 250, 0.18);
+      }
+
+      .xp-float {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-family: var(--mono);
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--yellow);
+        pointer-events: none;
+        z-index: 999;
+        opacity: 0;
+        animation: xpFloat 1.2s ease forwards;
+      }
+      @keyframes xpFloat {
+        0% {
+          opacity: 0;
+          transform: translate(-50%, -60%);
+        }
+        20% {
+          opacity: 1;
+          transform: translate(-50%, -80%);
+        }
+        80% {
+          opacity: 1;
+          transform: translate(-50%, -120%);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(-50%, -140%);
+        }
+      }
+
+      .ach-popup {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        z-index: 1000;
+        background: var(--card);
+        border: 1px solid var(--accent);
+        border-radius: 14px;
+        padding: 16px 20px;
+        max-width: 280px;
+        box-shadow: 0 8px 40px rgba(124, 109, 250, 0.3);
+        display: none;
+      }
+      .ach-popup.show {
+        display: block;
+        animation: achIn 0.4s cubic-bezier(0.36, 1.4, 0.64, 1);
+      }
+      @keyframes achIn {
+        from {
+          opacity: 0;
+          transform: translateX(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      .ach-new {
+        font-size: 0.6rem;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .ach-name {
+        font-size: 1.1rem;
+        font-weight: 900;
+        margin-bottom: 3px;
+      }
+      .ach-desc {
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      .section-title {
+        font-size: 0.65rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-weight: 700;
+        margin: 24px 0 10px;
+      }
+      .worst-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .worst-card {
+        background: var(--surface);
+        border: 1px solid rgba(255, 92, 124, 0.2);
+        border-radius: 10px;
+        padding: 12px 14px;
+        cursor: pointer;
+        transition: border-color 0.15s;
+      }
+      .worst-card:hover {
+        border-color: var(--red);
+      }
+      .wv {
+        font-size: 1rem;
+        font-weight: 800;
+        margin-bottom: 2px;
+      }
+      .wf {
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+      .we {
+        font-size: 0.7rem;
+        color: var(--red);
+        margin-top: 5px;
+      }
+      .ach-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 8px;
+      }
+      .ach-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 14px;
+        opacity: 0.42;
+      }
+      .ach-card.unlocked {
+        opacity: 1;
+        border-color: rgba(124, 109, 250, 0.4);
+        background: rgba(124, 109, 250, 0.06);
+      }
+      .an {
+        font-size: 0.9rem;
+        font-weight: 800;
+        margin-bottom: 3px;
+      }
+      .ad {
+        font-size: 0.72rem;
+        color: var(--muted);
+      }
+      .danger-zone {
+        margin-top: 28px;
+        padding: 18px;
+        background: var(--surface);
+        border: 1px solid rgba(255, 92, 124, 0.2);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .danger-zone p {
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+      .danger-zone strong {
+        color: var(--text);
+      }
+      .btn-danger {
+        background: none;
+        border: 1px solid var(--red);
+        color: var(--red);
+        font-family: var(--sans);
+        font-weight: 700;
+        padding: 9px 18px;
+        border-radius: 9px;
+        cursor: pointer;
+        transition: all 0.15s;
+        font-size: 0.82rem;
+      }
+      .btn-danger:hover {
+        background: rgba(255, 92, 124, 0.1);
+      }
+
+      .table-wrap {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .table-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--border);
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .table-toolbar h3 {
+        font-size: 0.95rem;
+        font-weight: 800;
+      }
+      .filter-tabs {
+        display: flex;
+        gap: 3px;
+      }
+      .ft {
+        background: none;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .ft.active,
+      .ft:hover {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      thead tr {
+        background: var(--card);
+        border-bottom: 1px solid var(--border);
+      }
+      th {
+        padding: 10px 14px;
+        text-align: left;
+        font-size: 0.62rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        font-weight: 700;
+      }
+      td {
+        padding: 10px 14px;
+        font-family: var(--mono);
+        font-size: 0.82rem;
+        border-bottom: 1px solid rgba(37, 37, 64, 0.5);
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      tr:hover td {
+        background: rgba(124, 109, 250, 0.04);
+      }
+      td.vc {
+        color: #fff;
+        font-weight: 700;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 7px;
+        border-radius: 5px;
+        font-size: 0.65rem;
+        font-family: var(--sans);
+        font-weight: 800;
+        letter-spacing: 0.3px;
+      }
+      .bg {
+        background: rgba(57, 232, 160, 0.12);
+        color: var(--green);
+      }
+      .br {
+        background: rgba(255, 92, 124, 0.12);
+        color: var(--red);
+      }
+      .bm {
+        background: var(--card);
+        color: var(--muted);
+      }
+      .by {
+        background: rgba(255, 209, 102, 0.12);
+        color: var(--yellow);
+      }
+
+      .shake {
+        animation: shake 0.35s ease;
+      }
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-7px);
+        }
+        75% {
+          transform: translateX(7px);
+        }
+      }
+      .pop {
+        animation: pop 0.25s cubic-bezier(0.36, 1.4, 0.64, 1);
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0.95);
+          opacity: 0.6;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      @media (max-width: 560px) {
+        .mini-stats {
+          grid-template-columns: 1fr 1fr;
+        }
+        .inputs-row {
+          grid-template-columns: 1fr;
+        }
+        .practice-card {
+          padding: 22px 18px;
+        }
+        .verb-main {
+          font-size: 2.6rem;
+        }
+        .xp-text {
+          display: none;
+        }
+      }
+
+      /* Examples panel */
+      .examples-panel {
+        margin-top: 18px;
+        background: rgba(124, 109, 250, 0.06);
+        border: 1px solid rgba(124, 109, 250, 0.2);
+        border-radius: 12px;
+        padding: 16px 20px;
+      }
+      .examples-label {
+        font-size: 0.65rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+      .example-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .example-row:last-child { margin-bottom: 0; }
+      .example-tag {
+        font-size: 0.6rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        padding: 2px 7px;
+        border-radius: 5px;
+        white-space: nowrap;
+        margin-top: 2px;
+        flex-shrink: 0;
+      }
+      .tag-inf  { background: rgba(91,196,250,0.15); color: var(--blue); }
+      .tag-ps   { background: rgba(248,87,166,0.15); color: var(--a2); }
+      .tag-pp   { background: rgba(57,232,160,0.15); color: var(--green); }
+      .example-text {
+        font-size: 0.85rem;
+        color: var(--text);
+        line-height: 1.5;
+      }
+      .example-text em {
+        font-style: normal;
+        font-weight: 700;
+        color: var(--accent);
+      }
+      .example-speak {
+        background: none;
+        border: none;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 0.85rem;
+        padding: 0 4px;
+        margin-top: 1px;
+        flex-shrink: 0;
+        transition: color 0.15s;
+      }
+      .example-speak:hover { color: var(--blue); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="xp-bar-wrap">
+        <div class="level-badge" id="xp-level">LVL 1</div>
+        <div class="xp-track">
+          <div class="xp-fill" id="xp-fill" style="width: 0%"></div>
+        </div>
+        <div class="xp-text" id="xp-text">0 / 100 XP</div>
+      </div>
+
+      <header>
+        <div class="logo">Irregular<span>Verbs</span></div>
+        <nav class="nav-tabs">
+          <button class="tab-btn active" onclick="showPage('practice', this)">
+            Practice
+          </button>
+          <button class="tab-btn" onclick="showPage('stats', this)">
+            Stats
+          </button>
+          <button class="tab-btn" onclick="showPage('all', this)">
+            All Verbs
+          </button>
+        </nav>
+      </header>
+
+      <!-- PRACTICE -->
+      <div id="page-practice" class="page active">
+        <div class="mini-stats">
+          <div class="sc">
+            <div class="sv g" id="s-correct">0</div>
+            <div class="sl">Correct</div>
+          </div>
+          <div class="sc">
+            <div class="sv r" id="s-errors">0</div>
+            <div class="sl">Errors</div>
+          </div>
+          <div class="sc">
+            <div class="sv y" id="s-accuracy">--</div>
+            <div class="sl">Accuracy</div>
+          </div>
+          <div class="sc">
+            <div class="sv p" id="s-mastered">0</div>
+            <div class="sl">Mastered</div>
+          </div>
+        </div>
+
+        <div class="practice-card" id="practice-card">
+          <div class="new-banner" id="new-banner" style="display: none">
+            <span class="new-badge">New!</span>
+            <span style="font-size: 0.82rem; color: var(--muted)"
+              >You're seeing this verb for the first time</span
+            >
+          </div>
+
+          <button
+            class="btn-show"
+            id="btn-show-me"
+            onclick="showAnswerFirst()"
+            style="display: none"
+          >
+            Show me all 3 forms first -- I'll memorise then type
+          </button>
+
+          <div class="show-me-panel" id="show-me-panel">
+            <div class="show-me-label">Memorise these forms:</div>
+            <div class="show-me-forms">
+              <div class="show-me-form">
+                <div class="show-me-tag">Infinitive</div>
+                <div class="show-me-word" id="sm-base">--</div>
+              </div>
+              <div
+                style="color: var(--muted); font-size: 1.2rem; line-height: 2"
+              >
+                &rarr;
+              </div>
+              <div class="show-me-form">
+                <div class="show-me-tag">Past Simple</div>
+                <div class="show-me-word" id="sm-ps">--</div>
+              </div>
+              <div
+                style="color: var(--muted); font-size: 1.2rem; line-height: 2"
+              >
+                &rarr;
+              </div>
+              <div class="show-me-form">
+                <div class="show-me-tag">Past Participle</div>
+                <div class="show-me-word" id="sm-pp">--</div>
+              </div>
+            </div>
+            <div
+              style="
+                margin-top: 12px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                flex-wrap: wrap;
+              "
+            >
+              <span style="font-size: 0.78rem; color: var(--muted)"
+                >Got it? Now type below</span
+              >
+              <button class="speak-btn" onclick="speakAll()">
+                &#128266; Hear all forms
+              </button>
+            </div>
+          </div>
+
+          <div class="verb-display">
+            <div class="verb-label">Infinitive</div>
+            <div class="verb-main" id="verb-display">--</div>
+
+            <div class="speak-row">
+              <button
+                class="speak-btn"
+                id="btn-speak-inf"
+                onclick="speakVerb()"
+              >
+                &#128266; Hear it
+              </button>
+              <button class="speak-btn" onclick="speakForm('ps')">
+                &#128266; Past Simple
+              </button>
+              <button class="speak-btn" onclick="speakForm('pp')">
+                &#128266; Participle
+              </button>
+              <button class="speak-btn" onclick="speakAll()">
+                &#128266; All 3 forms
+              </button>
+            </div>
+
+
+
+            <div style="height: 8px"></div>
+            <div class="streak-badge" id="streak-badge" style="display: none">
+              &#128293; Streak: <span id="streak-val">0</span>
+            </div>
+          </div>
+
+          <div class="inputs-row">
+            <div class="input-group">
+              <label>Past Simple</label>
+              <div class="input-wrap">
+                <input
+                  type="text"
+                  id="inp-ps"
+                  placeholder="e.g. went"
+                  autocomplete="off"
+                  onkeydown="handleKey(event, 'ps')"
+                />
+                <button class="hint-btn" id="hint-ps" onclick="giveHint('ps')">
+                  Hint
+                </button>
+              </div>
+              <div class="hint-cost" id="hc-ps"></div>
+            </div>
+            <div class="input-group">
+              <label>Past Participle</label>
+              <div class="input-wrap">
+                <input
+                  type="text"
+                  id="inp-pp"
+                  placeholder="e.g. gone"
+                  autocomplete="off"
+                  onkeydown="handleKey(event, 'pp')"
+                />
+                <button class="hint-btn" id="hint-pp" onclick="giveHint('pp')">
+                  Hint
+                </button>
+              </div>
+              <div class="hint-cost" id="hc-pp"></div>
+            </div>
+          </div>
+
+
+          <div class="examples-panel" id="examples-panel">
+            <div class="examples-label">📖 Examples</div>
+            <div class="example-row">
+              <span class="example-tag tag-inf">Inf</span>
+              <span class="example-text" id="ex-inf">--</span>
+              <button class="example-speak" onclick="speakExample('inf')" title="Listen">🔊</button>
+            </div>
+            <div class="example-row">
+              <span class="example-tag tag-ps">Past</span>
+              <span class="example-text" id="ex-ps">--</span>
+              <button class="example-speak" onclick="speakExample('ps')" title="Listen">🔊</button>
+            </div>
+            <div class="example-row">
+              <span class="example-tag tag-pp">Part</span>
+              <span class="example-text" id="ex-pp">--</span>
+              <button class="example-speak" onclick="speakExample('pp')" title="Listen">🔊</button>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-ghost" onclick="skipVerb()">Skip</button>
+            <button class="btn btn-primary" onclick="submitAnswer()">
+              Check &rarr;
+            </button>
+          </div>
+        </div>
+
+        <div class="feedback" id="feedback">
+          <div class="fb-title" id="fb-title"></div>
+          <div class="fb-forms" id="fb-forms"></div>
+          <div class="fb-xp" id="fb-xp"></div>
+          <div class="fb-speak">
+            <button class="fb-speak-btn" onclick="speakAll()">
+              &#128266; Hear correct pronunciation
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <div id="page-stats" class="page">
+        <div class="mini-stats">
+          <div class="sc">
+            <div class="sv p" id="ss-seen">0</div>
+            <div class="sl">Practiced</div>
+          </div>
+          <div class="sc">
+            <div class="sv g" id="ss-mastered">0</div>
+            <div class="sl">Mastered</div>
+          </div>
+          <div class="sc">
+            <div class="sv y" id="ss-streak">0</div>
+            <div class="sl">Best Streak</div>
+          </div>
+          <div class="sc">
+            <div class="sv g" id="ss-accuracy">--</div>
+            <div class="sl">Accuracy</div>
+          </div>
+        </div>
+        <div class="section-title">Hardest verbs -- practice these!</div>
+        <div class="worst-list" id="worst-list"></div>
+        <div class="section-title">Achievements</div>
+        <div class="ach-grid" id="ach-grid"></div>
+        <div class="danger-zone">
+          <div>
+            <strong>Reset all progress</strong>
+            <p>Erases scores, streaks, XP and achievements.</p>
+          </div>
+          <button class="btn-danger" onclick="resetProgress()">Reset</button>
+        </div>
+      </div>
+
+      <!-- ALL VERBS -->
+      <div id="page-all" class="page">
+        <div class="table-wrap">
+          <div class="table-toolbar">
+            <h3>
+              All 52 Irregular Verbs
+              <span
+                style="
+                  color: var(--muted);
+                  font-size: 0.75rem;
+                  font-weight: 400;
+                "
+                >(click row to hear)</span
+              >
+            </h3>
+            <div class="filter-tabs">
+              <button class="ft active" onclick="filterTable('all', this)">
+                All
+              </button>
+              <button class="ft" onclick="filterTable('unseen', this)">
+                Unseen
+              </button>
+              <button class="ft" onclick="filterTable('errors', this)">
+                Errors
+              </button>
+              <button class="ft" onclick="filterTable('mastered', this)">
+                Mastered
+              </button>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Infinitive</th>
+                <th>Past Simple</th>
+                <th>Past Participle</th>
+                <th>Correct</th>
+                <th>Errors</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="verb-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="ach-popup" id="ach-popup">
+      <div class="ach-new">Achievement Unlocked!</div>
+      <div class="ach-name" id="ach-popup-name"></div>
+      <div class="ach-desc" id="ach-popup-desc"></div>
+    </div>
+
+    <script>
+      const API = "http://localhost:5000/api";
+      let currentVerb = null,
+        currentPS = "",
+        currentPP = "";
+      let lastVerb = null,
+        allVerbData = [],
+        currentFilter = "all";
+      let hintsPS = 0,
+        hintsPP = 0;
+      let sessionCorrect = 0,
+        sessionErrors = 0;
+      let autoplay = true;
+
+      // ══ SPEECH SYNTHESIS (ElevenLabs) ════════════════════════════════════════════
+      const ELEVENLABS_API_KEY =
+        "sk_28fe5f4b284ef86ab4efb977cb46715e3c96f32416721425";
+      const ELEVENLABS_VOICE_ID = "JBFqnCBsd6RMkjVDRZzb"; // George — British Male
+      let isSpeaking = false;
+      const speakQueue = [];
+
+      async function fetchAudio(text) {
+        const clean = text.split("/")[0].trim();
+        const res = await fetch(
+          `https://api.elevenlabs.io/v1/text-to-speech/${ELEVENLABS_VOICE_ID}`,
+          {
+            method: "POST",
+            headers: {
+              "xi-api-key": ELEVENLABS_API_KEY,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              text: clean,
+              model_id: "eleven_multilingual_v2",
+              voice_settings: {
+                stability: 0.5,
+                similarity_boost: 0.75,
+                speed: 0.85,
+              },
+            }),
+          },
+        );
+        if (!res.ok) throw new Error("ElevenLabs error: " + res.status);
+        const blob = await res.blob();
+        return URL.createObjectURL(blob);
+      }
+
+      async function speak(text, onEnd) {
+        if (!text) {
+          if (onEnd) onEnd();
+          return;
+        }
+        try {
+          const url = await fetchAudio(text);
+          const audio = new Audio(url);
+          audio.onended = () => {
+            URL.revokeObjectURL(url);
+            if (onEnd) onEnd();
+          };
+          audio.onerror = () => {
+            if (onEnd) onEnd();
+          };
+          await audio.play();
+        } catch (e) {
+          console.error("TTS error:", e);
+          if (onEnd) onEnd();
+        }
+      }
+
+      function speakVerb() {
+        if (!currentVerb) return;
+        const btn = document.getElementById("btn-speak-inf");
+        btn.classList.add("speaking");
+        speak(currentVerb, () => btn.classList.remove("speaking"));
+      }
+
+      function speakForm(field) {
+        speak(field === "ps" ? currentPS : currentPP);
+      }
+
+      function speakAll() {
+        if (!currentVerb) return;
+        speak(currentVerb, () => {
+          setTimeout(
+            () =>
+              speak(currentPS, () => {
+                setTimeout(() => speak(currentPP), 700);
+              }),
+            700,
+          );
+        });
+      }
+
+      function initVoice() {} // ElevenLabs не требует инициализации
+
+
+      // ══ VERB EXAMPLES ═════════════════════════════════════════════════════════════
+      const VERB_EXAMPLES = {
+        "be":         ["I want to <em>be</em> a doctor someday.", "She <em>was</em> very tired after work.", "They have <em>been</em> friends for years."],
+        "begin":      ["Let's <em>begin</em> the lesson now.", "The movie <em>began</em> at eight o'clock.", "I have <em>begun</em> learning Spanish."],
+        "break":      ["Try not to <em>break</em> the glass.", "He <em>broke</em> his leg during the game.", "She has <em>broken</em> three plates today."],
+        "bring":      ["Can you <em>bring</em> some water?", "She <em>brought</em> flowers to the party.", "He has <em>brought</em> his guitar again."],
+        "buy":        ["I need to <em>buy</em> some milk.", "She <em>bought</em> a new dress yesterday.", "We have <em>bought</em> our tickets already."],
+        "build":      ["They want to <em>build</em> a house.", "He <em>built</em> a shelf last weekend.", "She has <em>built</em> a successful career."],
+        "choose":     ["You can <em>choose</em> any colour you like.", "He <em>chose</em> the red one.", "I have <em>chosen</em> to study abroad."],
+        "come":       ["Please <em>come</em> inside, it's cold.", "She <em>came</em> home very late.", "Has he <em>come</em> back yet?"],
+        "cost":       ["How much does it <em>cost</em>?", "The bag <em>cost</em> fifty euros.", "It has <em>cost</em> us a lot of time."],
+        "cut":        ["Please <em>cut</em> the bread for me.", "She <em>cut</em> her finger while cooking.", "He has <em>cut</em> his hair short."],
+        "do":         ["What do you want to <em>do</em> today?", "She <em>did</em> her homework quickly.", "Have you <em>done</em> the dishes yet?"],
+        "draw":       ["I love to <em>draw</em> portraits.", "He <em>drew</em> a map for us.", "She has <em>drawn</em> many beautiful pictures."],
+        "drive":      ["Can you <em>drive</em> me to the station?", "He <em>drove</em> for six hours straight.", "She has <em>driven</em> across the country."],
+        "eat":        ["Let's <em>eat</em> something before we go.", "We <em>ate</em> pizza for dinner.", "I haven't <em>eaten</em> anything all day."],
+        "feel":       ["I <em>feel</em> much better today.", "She <em>felt</em> nervous before the exam.", "He has <em>felt</em> lonely since moving here."],
+        "find":       ["I can't <em>find</em> my keys anywhere.", "She <em>found</em> a wallet on the street.", "Have you <em>found</em> what you were looking for?"],
+        "get":        ["I need to <em>get</em> some sleep.", "He <em>got</em> a new job last month.", "She has <em>got</em> a lot of experience."],
+        "give":       ["Can you <em>give</em> me a hand?", "He <em>gave</em> her a beautiful gift.", "I have <em>given</em> you enough chances."],
+        "go":         ["Let's <em>go</em> to the cinema tonight.", "She <em>went</em> to Paris last summer.", "Have you ever <em>gone</em> skydiving?"],
+        "have":       ["I <em>have</em> two brothers.", "We <em>had</em> a great time at the party.", "She has <em>had</em> this phone for years."],
+        "hear":       ["Did you <em>hear</em> that noise?", "I <em>heard</em> a strange sound last night.", "Have you <em>heard</em> the news?"],
+        "hold":       ["Please <em>hold</em> my bag for a second.", "She <em>held</em> the baby carefully.", "He has <em>held</em> this position for ten years."],
+        "keep":       ["<em>Keep</em> the change, please.", "She <em>kept</em> all my old letters.", "He has <em>kept</em> his promise."],
+        "know":       ["Do you <em>know</em> the answer?", "She <em>knew</em> him from university.", "I have <em>known</em> him for twenty years."],
+        "leave":      ["What time do you <em>leave</em> for work?", "He <em>left</em> without saying goodbye.", "She has <em>left</em> the company."],
+        "lead":       ["Can you <em>lead</em> the way?", "She <em>led</em> the team to victory.", "He has <em>led</em> this project from the start."],
+        "let":        ["<em>Let</em> me help you with that.", "She <em>let</em> him borrow her car.", "He has <em>let</em> me down again."],
+        "lie":        ["I like to <em>lie</em> in the grass.", "The cat <em>lay</em> on the warm floor.", "She has <em>lain</em> in bed all morning."],
+        "lose":       ["I always <em>lose</em> at chess.", "He <em>lost</em> his passport in Rome.", "We have <em>lost</em> too much time already."],
+        "make":       ["Can you <em>make</em> some coffee?", "She <em>made</em> a delicious cake.", "He has <em>made</em> a huge mistake."],
+        "mean":       ["What does this word <em>mean</em>?", "I <em>meant</em> to call you yesterday.", "She has always <em>meant</em> well."],
+        "meet":       ["Nice to <em>meet</em> you!", "We <em>met</em> at a conference in Berlin.", "Have you <em>met</em> my sister?"],
+        "pay":        ["Can I <em>pay</em> by card?", "She <em>paid</em> for everyone's lunch.", "Have you <em>paid</em> the electricity bill?"],
+        "put":        ["<em>Put</em> your bag on the table.", "He <em>put</em> the keys in his pocket.", "She has <em>put</em> a lot of effort into this."],
+        "run":        ["I <em>run</em> five kilometres every morning.", "She <em>ran</em> to catch the bus.", "He has <em>run</em> three marathons."],
+        "say":        ["What did you <em>say</em>?", "She <em>said</em> she would be late.", "He has <em>said</em> nothing about it."],
+        "see":        ["Can you <em>see</em> the mountain from here?", "I <em>saw</em> a great film last night.", "Have you <em>seen</em> my glasses?"],
+        "sell":       ["Do they <em>sell</em> coffee here?", "She <em>sold</em> her old bike.", "He has <em>sold</em> over a million books."],
+        "send":       ["I'll <em>send</em> you the details.", "She <em>sent</em> me a postcard from Japan.", "Have you <em>sent</em> the email yet?"],
+        "set":        ["Let's <em>set</em> a time to meet.", "He <em>set</em> a new world record.", "She has <em>set</em> high standards for herself."],
+        "sit":        ["Please <em>sit</em> down and relax.", "We <em>sat</em> by the river for hours.", "He has <em>sat</em> at the same desk for years."],
+        "speak":      ["Do you <em>speak</em> any other languages?", "She <em>spoke</em> to the manager about it.", "He has <em>spoken</em> at many conferences."],
+        "spend":      ["How do you like to <em>spend</em> your weekends?", "We <em>spent</em> three weeks in Italy.", "She has <em>spent</em> all her savings."],
+        "stand":      ["I can't <em>stand</em> waiting in queues.", "We <em>stood</em> outside in the rain.", "He has <em>stood</em> by his decision."],
+        "take":       ["Can you <em>take</em> a photo of us?", "She <em>took</em> the train to work.", "I have <em>taken</em> this route many times."],
+        "teach":      ["She wants to <em>teach</em> children.", "He <em>taught</em> maths for thirty years.", "She has <em>taught</em> me so much."],
+        "tell":       ["Can you <em>tell</em> me the time?", "He <em>told</em> a very funny story.", "She has <em>told</em> him the truth."],
+        "think":      ["I need to <em>think</em> about it.", "She <em>thought</em> the test was easy.", "Have you <em>thought</em> about your future?"],
+        "understand": ["Do you <em>understand</em> the question?", "I <em>understood</em> nothing at the lecture.", "She has <em>understood</em> the situation perfectly."],
+        "wear":       ["What should I <em>wear</em> tonight?", "He <em>wore</em> a suit to the interview.", "She has <em>worn</em> that dress before."],
+        "win":        ["I hope we <em>win</em> today!", "Our team <em>won</em> the championship.", "She has <em>won</em> three gold medals."],
+        "write":      ["I want to <em>write</em> a novel one day.", "He <em>wrote</em> her a long letter.", "She has <em>written</em> ten books."],
+      };
+
+      let currentExamples = ["--", "--", "--"];
+
+      function loadExamples(verb) {
+        const ex = VERB_EXAMPLES[verb] || ["--", "--", "--"];
+        currentExamples = ex;
+        document.getElementById("ex-inf").innerHTML = ex[0];
+        document.getElementById("ex-ps").innerHTML  = ex[1];
+        document.getElementById("ex-pp").innerHTML  = ex[2];
+      }
+
+      function speakExample(form) {
+        const idx = form === "inf" ? 0 : form === "ps" ? 1 : 2;
+        const html = currentExamples[idx];
+        // Strip HTML tags for TTS
+        const plain = html.replace(/<[^>]+>/g, "");
+        speak(plain);
+      }
+
+      // ══ INIT ══════════════════════════════════════════════════════════════════════
+      async function init() {
+        initVoice();
+        await loadStats();
+        await loadNextVerb();
+      }
+
+      // ══ NAVIGATION ════════════════════════════════════════════════════════════════
+      function showPage(name, btn) {
+        document
+          .querySelectorAll(".page")
+          .forEach((p) => p.classList.remove("active"));
+        document
+          .querySelectorAll(".tab-btn")
+          .forEach((b) => b.classList.remove("active"));
+        document.getElementById("page-" + name).classList.add("active");
+        if (btn) btn.classList.add("active");
+        if (name === "stats") loadStatsPage();
+        if (name === "all") loadAllVerbs();
+      }
+
+      // ══ LOAD NEXT VERB ════════════════════════════════════════════════════════════
+      async function loadNextVerb() {
+        const url = lastVerb ? API + "/next?last=" + lastVerb : API + "/next";
+        const res = await fetch(url);
+        const d = await res.json();
+
+        currentVerb = d.verb;
+        currentPS = d.pastSimple;
+        currentPP = d.pastParticiple;
+        loadExamples(currentVerb);
+        hintsPS = 0;
+        hintsPP = 0;
+
+        document.getElementById("verb-display").textContent = d.verb;
+        ["inp-ps", "inp-pp"].forEach((id) => {
+          const el = document.getElementById(id);
+          el.value = "";
+          el.className = "";
+        });
+        document.getElementById("feedback").className = "feedback";
+        document.getElementById("hc-ps").textContent = "";
+        document.getElementById("hc-pp").textContent = "";
+        document.getElementById("hint-ps").classList.remove("depleted");
+        document.getElementById("hint-pp").classList.remove("depleted");
+        document.getElementById("show-me-panel").classList.remove("visible");
+
+        const sb = document.getElementById("streak-badge");
+        if (d.streak > 0) {
+          sb.style.display = "inline-flex";
+          document.getElementById("streak-val").textContent = d.streak;
+        } else sb.style.display = "none";
+
+        const nb = document.getElementById("new-banner");
+        const bs = document.getElementById("btn-show-me");
+        if (d.isNew) {
+          nb.style.display = "flex";
+          bs.style.display = "block";
+          document.getElementById("sm-base").textContent = d.verb;
+          document.getElementById("sm-ps").textContent = d.pastSimple;
+          document.getElementById("sm-pp").textContent = d.pastParticiple;
+        } else {
+          nb.style.display = "none";
+          bs.style.display = "none";
+        }
+
+        document.getElementById("practice-card").classList.add("pop");
+        setTimeout(
+          () =>
+            document.getElementById("practice-card").classList.remove("pop"),
+          300,
+        );
+        document.getElementById("inp-ps").focus();
+
+        // Auto-pronounce disabled -- user controls playback manually
+      }
+
+      function showAnswerFirst() {
+        document.getElementById("show-me-panel").classList.add("visible");
+        document.getElementById("btn-show-me").style.display = "none";
+      }
+
+      // ══ HINTS ══════════════════════════════════════════════════════════════════════
+      function giveHint(field) {
+        const isPS = field === "ps";
+        const correct = isPS ? currentPS : currentPP;
+        const target = correct.split("/")[0].trim();
+        const inp = document.getElementById("inp-" + field);
+        const hcEl = document.getElementById("hc-" + field);
+        const count = isPS ? hintsPS : hintsPP;
+
+        if (count >= target.length) {
+          document.getElementById("hint-" + field).classList.add("depleted");
+          return;
+        }
+        if (isPS) hintsPS++;
+        else hintsPP++;
+        const newCount = isPS ? hintsPS : hintsPP;
+        inp.value = target.slice(0, newCount);
+        inp.focus();
+        speak(inp.value); // speak what's revealed so far
+
+        const total = hintsPS + hintsPP;
+        const penalty = total <= 1 ? "-4 XP" : total <= 2 ? "-7 XP" : "-9 XP";
+        hcEl.textContent = "Hint used: " + penalty + " on correct";
+        if (newCount >= target.length)
+          document.getElementById("hint-" + field).classList.add("depleted");
+      }
+
+      function handleKey(e, field) {
+        if (e.key === "Enter") {
+          if (field === "ps" && !document.getElementById("inp-pp").value.trim())
+            document.getElementById("inp-pp").focus();
+          else submitAnswer();
+        }
+      }
+
+      // ══ SUBMIT ════════════════════════════════════════════════════════════════════
+      async function submitAnswer() {
+        const ps = document.getElementById("inp-ps").value.trim();
+        const pp = document.getElementById("inp-pp").value.trim();
+        if (!ps || !pp) return;
+
+        const res = await fetch(API + "/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            verb: currentVerb,
+            pastSimple: ps,
+            pastParticiple: pp,
+            hintsUsed: hintsPS + hintsPP,
+          }),
+        });
+        const d = await res.json();
+
+        document.getElementById("inp-ps").className = d.pastSimpleOk
+          ? "correct"
+          : "wrong";
+        document.getElementById("inp-pp").className = d.pastParticipleOk
+          ? "correct"
+          : "wrong";
+
+        const fb = document.getElementById("feedback");
+        fb.className = "feedback show " + (d.correct ? "ok" : "bad");
+        document.getElementById("fb-title").textContent = d.correct
+          ? "Correct!"
+          : "Not quite:";
+        document.getElementById("fb-forms").innerHTML =
+          "<b>" +
+          currentVerb +
+          "</b> &rarr; <b>" +
+          d.correctPastSimple +
+          "</b> &rarr; <b>" +
+          d.correctParticiple +
+          "</b>";
+        document.getElementById("fb-xp").textContent = d.correct
+          ? "+" +
+            d.xpGained +
+            " XP" +
+            (hintsPS + hintsPP > 0 ? " (hints used)" : "")
+          : "";
+
+        if (d.correct) {
+          showXPFloat("+" + d.xpGained + " XP");
+        } else {
+          document.getElementById("practice-card").classList.add("shake");
+          setTimeout(
+            () =>
+              document
+                .getElementById("practice-card")
+                .classList.remove("shake"),
+            400,
+          );
+
+        }
+
+        updateXPBar(d.level, d.xpInLevel, d.xpForLevel);
+        if (d.newAchievements && d.newAchievements.length)
+          showAchievements(d.newAchievements);
+        if (d.correct) sessionCorrect++;
+        else sessionErrors++;
+        updateMiniStats(sessionCorrect, sessionErrors);
+
+        lastVerb = currentVerb;
+        if (d.correct)
+          setTimeout(async () => {
+            hideFeedback();
+            await loadNextVerb();
+          }, 1600);
+      }
+
+      function hideFeedback() {
+        document.getElementById("feedback").className = "feedback";
+      }
+      async function skipVerb() {
+        synth.cancel();
+        lastVerb = currentVerb;
+        hideFeedback();
+        await loadNextVerb();
+      }
+
+      // ══ XP ════════════════════════════════════════════════════════════════════════
+      function updateXPBar(level, xpInLevel, xpForLevel) {
+        document.getElementById("xp-level").textContent = "LVL " + level;
+        const pct =
+          xpForLevel > 0 ? ((xpInLevel / xpForLevel) * 100).toFixed(1) : 0;
+        document.getElementById("xp-fill").style.width = pct + "%";
+        document.getElementById("xp-text").textContent =
+          xpInLevel + " / " + xpForLevel + " XP";
+      }
+      function showXPFloat(text) {
+        const el = document.createElement("div");
+        el.className = "xp-float";
+        el.textContent = text;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1300);
+      }
+      function updateMiniStats(correct, errors) {
+        document.getElementById("s-correct").textContent = correct;
+        document.getElementById("s-errors").textContent = errors;
+        const t = correct + errors;
+        document.getElementById("s-accuracy").textContent =
+          t > 0 ? Math.round((correct / t) * 100) + "%" : "--";
+      }
+
+      // ══ STATS ═════════════════════════════════════════════════════════════════════
+      async function loadStats() {
+        const res = await fetch(API + "/stats");
+        const d = await res.json();
+        allVerbData = d.allVerbStats;
+        updateXPBar(d.level, d.xpInLevel, d.xpForLevel);
+        document.getElementById("s-mastered").textContent = d.mastered;
+      }
+
+      async function loadStatsPage() {
+        const res = await fetch(API + "/stats");
+        const d = await res.json();
+        allVerbData = d.allVerbStats;
+        document.getElementById("ss-seen").textContent = d.seen + "/" + d.total;
+        document.getElementById("ss-mastered").textContent = d.mastered;
+        document.getElementById("ss-streak").textContent = d.maxStreak;
+        document.getElementById("ss-accuracy").textContent = d.accuracy
+          ? d.accuracy + "%"
+          : "--";
+
+        const wl = document.getElementById("worst-list");
+        wl.innerHTML =
+          d.worstVerbs.length === 0
+            ? '<div style="color:var(--muted);font-size:.82rem">No errors yet -- great job!</div>'
+            : d.worstVerbs
+                .map(
+                  (v) =>
+                    '<div class="worst-card" onclick="speak(\'' +
+                    v.verb +
+                    '\')" title="Click to hear">' +
+                    '<div class="wv">' +
+                    v.verb +
+                    "</div>" +
+                    '<div class="wf">' +
+                    v.pastSimple +
+                    " &middot; " +
+                    v.pastParticiple +
+                    "</div>" +
+                    '<div class="we">x ' +
+                    v.errors +
+                    " error" +
+                    (v.errors !== 1 ? "s" : "") +
+                    " &middot; streak: " +
+                    v.streak +
+                    "</div>" +
+                    "</div>",
+                )
+                .join("");
+
+        const ag = document.getElementById("ach-grid");
+        ag.innerHTML = d.allAchievements
+          .map(
+            (a) =>
+              '<div class="ach-card ' +
+              (a.unlocked ? "unlocked" : "") +
+              '">' +
+              '<div class="an">' +
+              a.name +
+              "</div>" +
+              '<div class="ad">' +
+              a.description +
+              "</div></div>",
+          )
+          .join("");
+      }
+
+      // ══ ACHIEVEMENTS ══════════════════════════════════════════════════════════════
+      let achQueue = [],
+        achShowing = false;
+      function showAchievements(list) {
+        achQueue.push(...list);
+        if (!achShowing) nextAch();
+      }
+      function nextAch() {
+        if (!achQueue.length) {
+          achShowing = false;
+          return;
+        }
+        achShowing = true;
+        const a = achQueue.shift();
+        const popup = document.getElementById("ach-popup");
+        document.getElementById("ach-popup-name").textContent = a.name;
+        document.getElementById("ach-popup-desc").textContent = a.description;
+        popup.classList.add("show");
+        setTimeout(() => {
+          popup.classList.remove("show");
+          setTimeout(nextAch, 500);
+        }, 3500);
+      }
+
+      // ══ ALL VERBS TABLE ═══════════════════════════════════════════════════════════
+      async function loadAllVerbs() {
+        if (!allVerbData.length) {
+          const res = await fetch(API + "/stats");
+          const d = await res.json();
+          allVerbData = d.allVerbStats;
+        }
+        renderTable();
+      }
+      function filterTable(f, btn) {
+        currentFilter = f;
+        document
+          .querySelectorAll(".ft")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderTable();
+      }
+      function renderTable() {
+        let rows = allVerbData;
+        if (currentFilter === "unseen")
+          rows = rows.filter((v) => v.attempts === 0);
+        if (currentFilter === "errors") rows = rows.filter((v) => v.errors > 0);
+        if (currentFilter === "mastered")
+          rows = rows.filter((v) => v.streak >= 3);
+        document.getElementById("verb-tbody").innerHTML = rows
+          .map((v) => {
+            const status =
+              v.attempts === 0
+                ? '<span class="badge bm">Unseen</span>'
+                : v.streak >= 3
+                  ? '<span class="badge bg">Mastered</span>'
+                  : v.errors > 0
+                    ? '<span class="badge br">Needs work</span>'
+                    : '<span class="badge by">Learning</span>';
+            return (
+              "<tr onclick=\"speak('" +
+              v.verb +
+              '\')" style="cursor:pointer" title="Click to hear">' +
+              '<td class="vc">' +
+              v.verb +
+              "</td>" +
+              "<td>" +
+              v.pastSimple +
+              "</td>" +
+              "<td>" +
+              v.pastParticiple +
+              "</td>" +
+              '<td style="color:var(--green)">' +
+              v.correct +
+              "</td>" +
+              '<td style="color:' +
+              (v.errors > 0 ? "var(--red)" : "var(--muted)") +
+              '">' +
+              v.errors +
+              "</td>" +
+              "<td>" +
+              status +
+              "</td></tr>"
+            );
+          })
+          .join("");
+      }
+
+      // ══ RESET ═════════════════════════════════════════════════════════════════════
+      async function resetProgress() {
+        if (
+          !confirm(
+            "Reset ALL progress? XP, streaks and achievements will be lost.",
+          )
+        )
+          return;
+        await fetch(API + "/reset", { method: "POST" });
+        sessionCorrect = 0;
+        sessionErrors = 0;
+        allVerbData = [];
+        lastVerb = null;
+        updateXPBar(1, 0, 100);
+        updateMiniStats(0, 0);
+        document.getElementById("s-mastered").textContent = 0;
+        await loadNextVerb();
+      }
+
+      init();
+    </script>
+  </body>
+</html>
