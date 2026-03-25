@@ -9,21 +9,21 @@
       href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800;900&display=swap"
       rel="stylesheet"
     />
-
     <style>
       :root {
-        --bg: #07070f;
-        --surface: #0f0f1c;
-        --card: #161626;
-        --border: #252540;
-        --accent: #7c6dfa;
-        --a2: #f857a6;
-        --green: #39e8a0;
-        --red: #ff5c7c;
-        --yellow: #ffd166;
-        --blue: #5bc4fa;
-        --text: #e8e8f8;
-        --muted: #5a5a7a;
+        --bg: #10102a;
+        --surface: #181836;
+        --card: #1e1e42;
+        --border: #2e2e60;
+        --accent: #818cf8;
+        --a2: #f472b6;
+        --a3: #22d3ee;
+        --green: #34d399;
+        --red: #fb7185;
+        --yellow: #fbbf24;
+        --purple: #a78bfa;
+        --text: #ffffff;
+        --muted: #7070a0;
         --mono: "Space Mono", monospace;
         --sans: "Syne", sans-serif;
         --r: 14px;
@@ -40,27 +40,87 @@
         min-height: 100vh;
         overflow-x: hidden;
       }
+
+      /* animated bg */
       body::before {
         content: "";
         position: fixed;
         inset: 0;
         background-image:
-          linear-gradient(rgba(124, 109, 250, 0.03) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(124, 109, 250, 0.03) 1px, transparent 1px);
-        background-size: 48px 48px;
+          linear-gradient(rgba(99, 102, 241, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(99, 102, 241, 0.04) 1px, transparent 1px);
+        background-size: 44px 44px;
         pointer-events: none;
         z-index: 0;
       }
+
+      .orb {
+        position: fixed;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 0;
+        filter: blur(80px);
+      }
+      .orb1 {
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(
+          circle,
+          rgba(129, 140, 248, 0.28) 0%,
+          transparent 70%
+        );
+        top: -150px;
+        left: -150px;
+        animation: drift 12s ease-in-out infinite;
+      }
+      .orb2 {
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(
+          circle,
+          rgba(244, 114, 182, 0.22) 0%,
+          transparent 70%
+        );
+        bottom: -100px;
+        right: -100px;
+        animation: drift 15s ease-in-out infinite reverse;
+      }
+      .orb3 {
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(
+          circle,
+          rgba(34, 211, 238, 0.18) 0%,
+          transparent 70%
+        );
+        top: 40%;
+        left: 60%;
+        animation: drift 10s ease-in-out infinite 3s;
+      }
+      @keyframes drift {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        33% {
+          transform: translate(30px, -20px);
+        }
+        66% {
+          transform: translate(-20px, 30px);
+        }
+      }
+
       .wrap {
         position: relative;
         z-index: 1;
-        max-width: 820px;
+        max-width: 840px;
         margin: 0 auto;
         padding: 20px 16px 80px;
       }
 
+      /* XP bar */
       .xp-bar-wrap {
-        background: var(--surface);
+        background: rgba(14, 14, 32, 0.8);
         border: 1px solid var(--border);
         border-radius: var(--r);
         padding: 12px 18px;
@@ -68,20 +128,22 @@
         align-items: center;
         gap: 14px;
         margin-bottom: 16px;
+        backdrop-filter: blur(8px);
       }
       .level-badge {
         background: linear-gradient(135deg, var(--accent), var(--a2));
         color: #fff;
         font-weight: 900;
-        font-size: 0.85rem;
-        padding: 6px 12px;
+        font-size: 0.82rem;
+        padding: 5px 14px;
         border-radius: 8px;
         white-space: nowrap;
         flex-shrink: 0;
+        letter-spacing: 0.5px;
       }
       .xp-track {
         flex: 1;
-        height: 10px;
+        height: 8px;
         background: var(--border);
         border-radius: 99px;
         overflow: hidden;
@@ -89,16 +151,17 @@
       .xp-fill {
         height: 100%;
         border-radius: 99px;
-        background: linear-gradient(90deg, var(--accent), var(--a2));
-        transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        background: linear-gradient(90deg, var(--accent), var(--a2), var(--a3));
+        transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
       }
       .xp-text {
-        font-size: 0.75rem;
+        font-size: 0.72rem;
         color: var(--muted);
         white-space: nowrap;
         font-family: var(--mono);
       }
 
+      /* Header */
       header {
         display: flex;
         align-items: center;
@@ -108,7 +171,7 @@
         gap: 10px;
       }
       .logo {
-        font-size: 1.25rem;
+        font-size: 1.2rem;
         font-weight: 900;
         letter-spacing: -1px;
       }
@@ -118,26 +181,27 @@
       .nav-tabs {
         display: flex;
         gap: 3px;
-        background: var(--surface);
+        background: rgba(14, 14, 32, 0.8);
         border: 1px solid var(--border);
         border-radius: 10px;
         padding: 3px;
+        backdrop-filter: blur(8px);
       }
       .tab-btn {
         background: none;
         border: none;
         color: var(--muted);
         font-family: var(--sans);
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         font-weight: 700;
-        padding: 7px 14px;
+        padding: 7px 13px;
         border-radius: 7px;
         cursor: pointer;
         transition: all 0.15s;
         letter-spacing: 0.3px;
       }
       .tab-btn.active {
-        background: var(--accent);
+        background: linear-gradient(135deg, var(--accent), var(--a2));
         color: #fff;
       }
       .tab-btn:hover:not(.active) {
@@ -152,6 +216,7 @@
         display: block;
       }
 
+      /* Mini stats */
       .mini-stats {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
@@ -159,17 +224,22 @@
         margin-bottom: 16px;
       }
       .sc {
-        background: var(--surface);
+        background: rgba(14, 14, 32, 0.7);
         border: 1px solid var(--border);
         border-radius: var(--r);
-        padding: 12px 10px;
+        padding: 14px 10px;
         text-align: center;
+        backdrop-filter: blur(8px);
+        transition: border-color 0.2s;
+      }
+      .sc:hover {
+        border-color: var(--accent);
       }
       .sv {
-        font-size: 1.7rem;
+        font-size: 1.8rem;
         font-weight: 900;
         line-height: 1;
-        margin-bottom: 2px;
+        margin-bottom: 3px;
       }
       .sv.g {
         color: var(--green);
@@ -181,24 +251,26 @@
         color: var(--yellow);
       }
       .sv.p {
-        color: var(--accent);
+        color: var(--purple);
       }
       .sl {
-        font-size: 0.65rem;
+        font-size: 0.62rem;
         color: var(--muted);
         text-transform: uppercase;
         letter-spacing: 1px;
         font-weight: 700;
       }
 
+      /* Practice card */
       .practice-card {
-        background: var(--card);
+        background: rgba(20, 20, 40, 0.85);
         border: 1px solid var(--border);
-        border-radius: 20px;
-        padding: 30px 32px;
+        border-radius: 22px;
+        padding: 32px;
         margin-bottom: 14px;
         position: relative;
         overflow: hidden;
+        backdrop-filter: blur(12px);
       }
       .practice-card::before {
         content: "";
@@ -207,48 +279,144 @@
         left: 0;
         right: 0;
         height: 3px;
-        background: linear-gradient(90deg, var(--accent), var(--a2));
+        background: linear-gradient(90deg, var(--accent), var(--a2), var(--a3));
+      }
+      .practice-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 22px;
+        background: radial-gradient(
+          ellipse at 50% 0%,
+          rgba(99, 102, 241, 0.06) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
       }
 
+      /* Verb display */
+      .verb-display {
+        text-align: center;
+        margin-bottom: 28px;
+        position: relative;
+        z-index: 1;
+      }
+      .verb-label {
+        font-size: 0.62rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .verb-main {
+        font-size: 4rem;
+        font-weight: 900;
+        letter-spacing: -3px;
+        line-height: 1;
+        margin-bottom: 6px;
+        background: linear-gradient(135deg, #fff 30%, rgba(99, 102, 241, 0.8));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .streak-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.75rem;
+        color: var(--yellow);
+        font-family: var(--mono);
+        background: rgba(245, 158, 11, 0.08);
+        border: 1px solid rgba(245, 158, 11, 0.2);
+        padding: 3px 12px;
+        border-radius: 20px;
+        margin-top: 6px;
+      }
+
+      /* TTS row — ONLY manual */
+      .speak-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin: 10px 0;
+      }
+      .speak-btn {
+        background: rgba(99, 102, 241, 0.08);
+        border: 1px solid rgba(99, 102, 241, 0.2);
+        color: var(--accent);
+        border-radius: 8px;
+        padding: 5px 13px;
+        cursor: pointer;
+        font-size: 0.72rem;
+        font-family: var(--sans);
+        font-weight: 700;
+        transition: all 0.15s;
+        letter-spacing: 0.3px;
+      }
+      .speak-btn:hover {
+        background: rgba(99, 102, 241, 0.18);
+        border-color: var(--accent);
+      }
+      .speak-btn.speaking {
+        background: rgba(6, 182, 212, 0.12);
+        border-color: var(--a3);
+        color: var(--a3);
+        animation: spkpulse 0.9s ease infinite;
+      }
+      @keyframes spkpulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      /* New banner */
       .new-banner {
         background: linear-gradient(
           135deg,
-          rgba(124, 109, 250, 0.15),
-          rgba(248, 87, 166, 0.1)
+          rgba(99, 102, 241, 0.12),
+          rgba(236, 72, 153, 0.08)
         );
-        border: 1px solid rgba(124, 109, 250, 0.3);
+        border: 1px solid rgba(99, 102, 241, 0.25);
         border-radius: 10px;
-        padding: 10px 16px;
-        margin-bottom: 20px;
+        padding: 9px 14px;
+        margin-bottom: 18px;
         display: flex;
         align-items: center;
         gap: 10px;
-        font-size: 0.85rem;
+        font-size: 0.82rem;
       }
       .new-badge {
-        background: var(--accent);
+        background: linear-gradient(135deg, var(--accent), var(--a2));
         color: #fff;
-        font-size: 0.65rem;
+        font-size: 0.62rem;
         font-weight: 700;
-        padding: 2px 8px;
+        padding: 2px 9px;
         border-radius: 5px;
         text-transform: uppercase;
         letter-spacing: 0.5px;
       }
 
+      /* Show-me panel */
       .show-me-panel {
-        background: rgba(57, 232, 160, 0.06);
-        border: 1px solid rgba(57, 232, 160, 0.2);
+        background: rgba(16, 185, 129, 0.05);
+        border: 1px solid rgba(16, 185, 129, 0.18);
         border-radius: 12px;
-        padding: 18px 20px;
-        margin-bottom: 20px;
+        padding: 16px 20px;
+        margin-bottom: 18px;
         display: none;
       }
       .show-me-panel.visible {
         display: block;
       }
       .show-me-label {
-        font-size: 0.65rem;
+        font-size: 0.62rem;
         color: var(--muted);
         text-transform: uppercase;
         letter-spacing: 1.5px;
@@ -265,7 +433,7 @@
         text-align: center;
       }
       .show-me-tag {
-        font-size: 0.65rem;
+        font-size: 0.6rem;
         color: var(--muted);
         text-transform: uppercase;
         letter-spacing: 1px;
@@ -273,117 +441,23 @@
       }
       .show-me-word {
         font-family: var(--mono);
-        font-size: 1.4rem;
+        font-size: 1.3rem;
         font-weight: 700;
         color: var(--green);
       }
 
-      .verb-display {
-        text-align: center;
-        margin-bottom: 24px;
-      }
-      .verb-label {
-        font-size: 0.65rem;
-        color: var(--muted);
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        font-weight: 700;
-        margin-bottom: 8px;
-      }
-      .verb-main {
-        font-size: 3.5rem;
-        font-weight: 900;
-        color: #fff;
-        letter-spacing: -2px;
-        line-height: 1;
-        margin-bottom: 12px;
-      }
-
-      /* TTS */
-      .speak-row {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        flex-wrap: wrap;
-        margin-bottom: 10px;
-      }
-      .speak-btn {
-        background: none;
-        border: 1px solid var(--border);
-        color: var(--muted);
-        border-radius: 8px;
-        padding: 5px 12px;
-        cursor: pointer;
-        font-size: 0.75rem;
-        transition: all 0.15s;
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        font-family: var(--sans);
-        font-weight: 700;
-        letter-spacing: 0.3px;
-      }
-      .speak-btn:hover,
-      .speak-btn:focus {
-        border-color: var(--blue);
-        color: var(--blue);
-        outline: none;
-      }
-      .speak-btn.speaking {
-        border-color: var(--blue);
-        color: var(--blue);
-        background: rgba(91, 196, 250, 0.1);
-        animation: spkpulse 0.9s ease infinite;
-      }
-      @keyframes spkpulse {
-        0%,
-        100% {
-          opacity: 1;
-        }
-        50% {
-          opacity: 0.55;
-        }
-      }
-      .autoplay-wrap {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 7px;
-        font-size: 0.72rem;
-        color: var(--muted);
-        margin-bottom: 8px;
-        cursor: pointer;
-      }
-      .autoplay-wrap input {
-        accent-color: var(--accent);
-        cursor: pointer;
-        width: 14px;
-        height: 14px;
-      }
-
-      .streak-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        font-size: 0.78rem;
-        color: var(--yellow);
-        font-family: var(--mono);
-        background: rgba(255, 209, 102, 0.08);
-        border: 1px solid rgba(255, 209, 102, 0.2);
-        padding: 3px 10px;
-        border-radius: 20px;
-      }
-
+      /* Inputs */
       .inputs-row {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 14px;
         margin-bottom: 18px;
+        position: relative;
+        z-index: 1;
       }
       .input-group label {
         display: block;
-        font-size: 0.65rem;
+        font-size: 0.62rem;
         color: var(--muted);
         text-transform: uppercase;
         letter-spacing: 1.5px;
@@ -395,10 +469,10 @@
       }
       .input-group input {
         width: 100%;
-        background: var(--surface);
+        background: rgba(14, 14, 32, 0.8);
         border: 1.5px solid var(--border);
         border-radius: 10px;
-        padding: 12px 60px 12px 14px;
+        padding: 13px 54px 13px 14px;
         color: var(--text);
         font-family: var(--mono);
         font-size: 1rem;
@@ -409,15 +483,15 @@
       }
       .input-group input:focus {
         border-color: var(--accent);
-        box-shadow: 0 0 0 3px rgba(124, 109, 250, 0.15);
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
       }
       .input-group input.correct {
         border-color: var(--green);
-        background: rgba(57, 232, 160, 0.05);
+        background: rgba(16, 185, 129, 0.06);
       }
       .input-group input.wrong {
         border-color: var(--red);
-        background: rgba(255, 92, 124, 0.05);
+        background: rgba(244, 63, 94, 0.06);
       }
       .hint-btn {
         position: absolute;
@@ -427,14 +501,13 @@
         background: none;
         border: 1px solid var(--border);
         color: var(--muted);
-        font-size: 0.62rem;
+        font-size: 0.6rem;
         font-family: var(--sans);
         font-weight: 700;
-        padding: 3px 6px;
+        padding: 3px 7px;
         border-radius: 6px;
         cursor: pointer;
         transition: all 0.15s;
-        letter-spacing: 0.3px;
         text-transform: uppercase;
       }
       .hint-btn:hover {
@@ -442,26 +515,29 @@
         color: var(--yellow);
       }
       .hint-btn.depleted {
-        opacity: 0.3;
+        opacity: 0.25;
         pointer-events: none;
       }
       .hint-cost {
-        font-size: 0.65rem;
+        font-size: 0.62rem;
         color: var(--yellow);
-        margin-top: 4px;
+        margin-top: 3px;
         height: 14px;
         font-family: var(--mono);
       }
 
+      /* Buttons */
       .btn-row {
         display: flex;
         gap: 10px;
+        position: relative;
+        z-index: 1;
       }
       .btn {
         flex: 1;
         border: none;
         border-radius: 10px;
-        padding: 13px 20px;
+        padding: 14px 20px;
         font-family: var(--sans);
         font-size: 0.9rem;
         font-weight: 800;
@@ -478,7 +554,7 @@
         transform: translateY(-1px);
       }
       .btn-ghost {
-        background: var(--surface);
+        background: rgba(14, 14, 32, 0.8);
         border: 1px solid var(--border);
         color: var(--muted);
       }
@@ -487,11 +563,11 @@
         border-color: var(--accent);
       }
       .btn-show {
-        background: rgba(57, 232, 160, 0.1);
-        border: 1px solid rgba(57, 232, 160, 0.3);
+        background: rgba(16, 185, 129, 0.08);
+        border: 1px solid rgba(16, 185, 129, 0.22);
         color: var(--green);
         font-family: var(--sans);
-        font-size: 0.78rem;
+        font-size: 0.75rem;
         font-weight: 700;
         border-radius: 8px;
         padding: 7px 14px;
@@ -500,29 +576,31 @@
         display: block;
         width: 100%;
         transition: all 0.15s;
-        letter-spacing: 0.3px;
       }
       .btn-show:hover {
-        background: rgba(57, 232, 160, 0.18);
+        background: rgba(16, 185, 129, 0.16);
       }
 
+      /* Feedback */
       .feedback {
-        border-radius: 12px;
-        padding: 14px 18px;
+        border-radius: 14px;
+        padding: 16px 20px;
         margin-bottom: 14px;
         display: none;
         animation: slideDown 0.2s ease;
+        position: relative;
+        z-index: 1;
       }
       .feedback.show {
         display: block;
       }
       .feedback.ok {
-        background: rgba(57, 232, 160, 0.08);
-        border: 1px solid rgba(57, 232, 160, 0.25);
+        background: rgba(16, 185, 129, 0.08);
+        border: 1px solid rgba(16, 185, 129, 0.25);
       }
       .feedback.bad {
-        background: rgba(255, 92, 124, 0.08);
-        border: 1px solid rgba(255, 92, 124, 0.25);
+        background: rgba(244, 63, 94, 0.08);
+        border: 1px solid rgba(244, 63, 94, 0.25);
       }
       @keyframes slideDown {
         from {
@@ -537,7 +615,7 @@
       .fb-title {
         font-weight: 800;
         font-size: 0.95rem;
-        margin-bottom: 5px;
+        margin-bottom: 6px;
       }
       .feedback.ok .fb-title {
         color: var(--green);
@@ -547,7 +625,7 @@
       }
       .fb-forms {
         font-family: var(--mono);
-        font-size: 0.85rem;
+        font-size: 0.88rem;
         color: var(--muted);
       }
       .fb-forms b {
@@ -555,7 +633,7 @@
         font-weight: 400;
       }
       .fb-xp {
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         color: var(--yellow);
         margin-top: 6px;
         font-family: var(--mono);
@@ -564,34 +642,36 @@
         margin-top: 10px;
       }
       .fb-speak-btn {
-        background: rgba(91, 196, 250, 0.08);
-        border: 1px solid rgba(91, 196, 250, 0.25);
-        color: var(--blue);
+        background: rgba(99, 102, 241, 0.1);
+        border: 1px solid rgba(99, 102, 241, 0.2);
+        color: var(--accent);
         border-radius: 8px;
         padding: 5px 14px;
         cursor: pointer;
-        font-size: 0.75rem;
+        font-size: 0.72rem;
         font-family: var(--sans);
         font-weight: 700;
         transition: all 0.15s;
       }
       .fb-speak-btn:hover {
-        background: rgba(91, 196, 250, 0.18);
+        background: rgba(99, 102, 241, 0.2);
       }
 
+      /* XP float */
       .xp-float {
         position: fixed;
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
         font-family: var(--mono);
-        font-size: 2rem;
+        font-size: 2.2rem;
         font-weight: 700;
         color: var(--yellow);
         pointer-events: none;
         z-index: 999;
         opacity: 0;
         animation: xpFloat 1.2s ease forwards;
+        text-shadow: 0 0 30px rgba(245, 158, 11, 0.5);
       }
       @keyframes xpFloat {
         0% {
@@ -608,22 +688,26 @@
         }
         100% {
           opacity: 0;
-          transform: translate(-50%, -140%);
+          transform: translate(-50%, -150%);
         }
       }
 
+      /* Achievement popup */
       .ach-popup {
         position: fixed;
         bottom: 24px;
         right: 24px;
         z-index: 1000;
-        background: var(--card);
+        background: rgba(20, 20, 40, 0.95);
         border: 1px solid var(--accent);
-        border-radius: 14px;
-        padding: 16px 20px;
-        max-width: 280px;
-        box-shadow: 0 8px 40px rgba(124, 109, 250, 0.3);
+        border-radius: 16px;
+        padding: 18px 22px;
+        max-width: 290px;
+        box-shadow:
+          0 0 40px rgba(99, 102, 241, 0.3),
+          0 8px 40px rgba(0, 0, 0, 0.5);
         display: none;
+        backdrop-filter: blur(16px);
       }
       .ach-popup.show {
         display: block;
@@ -645,20 +729,21 @@
         text-transform: uppercase;
         letter-spacing: 1.5px;
         font-weight: 700;
-        margin-bottom: 4px;
+        margin-bottom: 5px;
       }
       .ach-name {
-        font-size: 1.1rem;
+        font-size: 1.05rem;
         font-weight: 900;
-        margin-bottom: 3px;
+        margin-bottom: 4px;
       }
       .ach-desc {
-        font-size: 0.78rem;
+        font-size: 0.75rem;
         color: var(--muted);
       }
 
+      /* Stats page */
       .section-title {
-        font-size: 0.65rem;
+        font-size: 0.62rem;
         color: var(--muted);
         text-transform: uppercase;
         letter-spacing: 1.5px;
@@ -669,11 +754,10 @@
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
         gap: 8px;
-        margin-bottom: 8px;
       }
       .worst-card {
-        background: var(--surface);
-        border: 1px solid rgba(255, 92, 124, 0.2);
+        background: rgba(14, 14, 32, 0.7);
+        border: 1px solid rgba(244, 63, 94, 0.2);
         border-radius: 10px;
         padding: 12px 14px;
         cursor: pointer;
@@ -689,11 +773,11 @@
       }
       .wf {
         font-family: var(--mono);
-        font-size: 0.75rem;
+        font-size: 0.72rem;
         color: var(--muted);
       }
       .we {
-        font-size: 0.7rem;
+        font-size: 0.68rem;
         color: var(--red);
         margin-top: 5px;
       }
@@ -703,31 +787,32 @@
         gap: 8px;
       }
       .ach-card {
-        background: var(--surface);
+        background: rgba(14, 14, 32, 0.7);
         border: 1px solid var(--border);
         border-radius: 10px;
         padding: 12px 14px;
-        opacity: 0.42;
+        opacity: 0.4;
+        transition: all 0.15s;
       }
       .ach-card.unlocked {
         opacity: 1;
-        border-color: rgba(124, 109, 250, 0.4);
-        background: rgba(124, 109, 250, 0.06);
+        border-color: rgba(99, 102, 241, 0.4);
+        background: rgba(99, 102, 241, 0.06);
       }
       .an {
-        font-size: 0.9rem;
+        font-size: 0.88rem;
         font-weight: 800;
         margin-bottom: 3px;
       }
       .ad {
-        font-size: 0.72rem;
+        font-size: 0.7rem;
         color: var(--muted);
       }
       .danger-zone {
         margin-top: 28px;
-        padding: 18px;
-        background: var(--surface);
-        border: 1px solid rgba(255, 92, 124, 0.2);
+        padding: 16px;
+        background: rgba(14, 14, 32, 0.7);
+        border: 1px solid rgba(244, 63, 94, 0.2);
         border-radius: 12px;
         display: flex;
         align-items: center;
@@ -736,7 +821,7 @@
         gap: 10px;
       }
       .danger-zone p {
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         color: var(--muted);
       }
       .danger-zone strong {
@@ -748,21 +833,23 @@
         color: var(--red);
         font-family: var(--sans);
         font-weight: 700;
-        padding: 9px 18px;
+        padding: 8px 16px;
         border-radius: 9px;
         cursor: pointer;
         transition: all 0.15s;
-        font-size: 0.82rem;
+        font-size: 0.8rem;
       }
       .btn-danger:hover {
-        background: rgba(255, 92, 124, 0.1);
+        background: rgba(244, 63, 94, 0.08);
       }
 
+      /* Table */
       .table-wrap {
-        background: var(--surface);
+        background: rgba(14, 14, 32, 0.7);
         border: 1px solid var(--border);
         border-radius: 14px;
         overflow: hidden;
+        backdrop-filter: blur(8px);
       }
       .table-toolbar {
         display: flex;
@@ -774,7 +861,7 @@
         gap: 8px;
       }
       .table-toolbar h3 {
-        font-size: 0.95rem;
+        font-size: 0.92rem;
         font-weight: 800;
       }
       .filter-tabs {
@@ -786,7 +873,7 @@
         border: 1px solid var(--border);
         color: var(--muted);
         font-family: var(--sans);
-        font-size: 0.72rem;
+        font-size: 0.7rem;
         font-weight: 700;
         padding: 4px 10px;
         border-radius: 6px;
@@ -795,38 +882,38 @@
       }
       .ft.active,
       .ft:hover {
-        background: var(--accent);
+        background: linear-gradient(135deg, var(--accent), var(--a2));
         color: #fff;
-        border-color: var(--accent);
+        border-color: transparent;
       }
       table {
         width: 100%;
         border-collapse: collapse;
       }
       thead tr {
-        background: var(--card);
+        background: rgba(20, 20, 40, 0.8);
         border-bottom: 1px solid var(--border);
       }
       th {
-        padding: 10px 14px;
+        padding: 10px 12px;
         text-align: left;
-        font-size: 0.62rem;
+        font-size: 0.6rem;
         color: var(--muted);
         text-transform: uppercase;
         letter-spacing: 1.2px;
         font-weight: 700;
       }
       td {
-        padding: 10px 14px;
+        padding: 10px 12px;
         font-family: var(--mono);
-        font-size: 0.82rem;
-        border-bottom: 1px solid rgba(37, 37, 64, 0.5);
+        font-size: 0.8rem;
+        border-bottom: 1px solid rgba(34, 34, 74, 0.5);
       }
       tr:last-child td {
         border-bottom: none;
       }
       tr:hover td {
-        background: rgba(124, 109, 250, 0.04);
+        background: rgba(99, 102, 241, 0.04);
       }
       td.vc {
         color: #fff;
@@ -837,28 +924,187 @@
         align-items: center;
         padding: 2px 7px;
         border-radius: 5px;
-        font-size: 0.65rem;
+        font-size: 0.62rem;
         font-family: var(--sans);
         font-weight: 800;
         letter-spacing: 0.3px;
       }
       .bg {
-        background: rgba(57, 232, 160, 0.12);
+        background: rgba(16, 185, 129, 0.12);
         color: var(--green);
       }
       .br {
-        background: rgba(255, 92, 124, 0.12);
+        background: rgba(244, 63, 94, 0.12);
         color: var(--red);
       }
       .bm {
-        background: var(--card);
+        background: rgba(14, 14, 32, 0.8);
         color: var(--muted);
       }
       .by {
-        background: rgba(255, 209, 102, 0.12);
+        background: rgba(245, 158, 11, 0.12);
         color: var(--yellow);
       }
 
+      /* Examples */
+      .examples-section {
+        margin-bottom: 18px;
+        position: relative;
+        z-index: 1;
+      }
+      .examples-label {
+        font-size: 0.62rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .examples-blur-wrap {
+        position: relative;
+        transition:
+          filter 0.4s ease,
+          opacity 0.4s ease;
+      }
+      .examples-blur-wrap.locked {
+        filter: blur(7px);
+        opacity: 0.5;
+        pointer-events: none;
+        user-select: none;
+      }
+      .examples-lock-hint {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--muted);
+        letter-spacing: 0.5px;
+        gap: 6px;
+        opacity: 0;
+        transition: opacity 0.2s;
+        pointer-events: none;
+      }
+      .examples-blur-wrap.locked + .examples-lock-hint,
+      .examples-section:has(.locked) .examples-lock-hint {
+        opacity: 1;
+      }
+      .examples-lock-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: 0.5px;
+        gap: 6px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+      }
+      .examples-blur-wrap.locked ~ .examples-lock-overlay {
+        opacity: 1;
+        pointer-events: none;
+      }
+      .examples-wrapper {
+        position: relative;
+      }
+      .examples-wrapper .locked-msg {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.45);
+        letter-spacing: 0.5px;
+        gap: 8px;
+        z-index: 3;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .examples-wrapper.locked .locked-msg {
+        opacity: 1;
+      }
+      .example-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 9px 12px;
+        border-radius: 9px;
+        margin-bottom: 6px;
+        border: 1px solid transparent;
+      }
+      .example-row.ex-inf {
+        background: rgba(129, 140, 248, 0.1);
+        border-color: rgba(129, 140, 248, 0.22);
+      }
+      .example-row.ex-past {
+        background: rgba(244, 114, 182, 0.1);
+        border-color: rgba(244, 114, 182, 0.22);
+      }
+      .example-row.ex-perf {
+        background: rgba(52, 211, 153, 0.1);
+        border-color: rgba(52, 211, 153, 0.22);
+      }
+      .ex-tag {
+        font-size: 0.6rem;
+        font-weight: 800;
+        padding: 2px 7px;
+        border-radius: 5px;
+        white-space: nowrap;
+        letter-spacing: 0.5px;
+        flex-shrink: 0;
+      }
+      .ex-inf .ex-tag {
+        background: var(--accent);
+        color: #fff;
+      }
+      .ex-past .ex-tag {
+        background: var(--a2);
+        color: #fff;
+      }
+      .ex-perf .ex-tag {
+        background: var(--green);
+        color: #000;
+      }
+      .ex-text {
+        font-size: 0.85rem;
+        color: var(--text);
+        flex: 1;
+      }
+      .ex-text b {
+        font-weight: 700;
+      }
+      .ex-speak {
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--muted);
+        font-size: 1rem;
+        padding: 2px 6px;
+        border-radius: 5px;
+        transition: all 0.15s;
+        flex-shrink: 0;
+      }
+      .ex-speak:hover {
+        color: var(--accent);
+        background: rgba(99, 102, 241, 0.1);
+      }
+
+      /* Animations */
       .shake {
         animation: shake 0.35s ease;
       }
@@ -868,10 +1114,10 @@
           transform: translateX(0);
         }
         25% {
-          transform: translateX(-7px);
+          transform: translateX(-8px);
         }
         75% {
-          transform: translateX(7px);
+          transform: translateX(8px);
         }
       }
       .pop {
@@ -887,7 +1133,7 @@
           opacity: 1;
         }
       }
-      @media (max-width: 560px) {
+      @media (max-width: 580px) {
         .mini-stats {
           grid-template-columns: 1fr 1fr;
         }
@@ -898,76 +1144,21 @@
           padding: 22px 18px;
         }
         .verb-main {
-          font-size: 2.6rem;
+          font-size: 2.8rem;
         }
         .xp-text {
           display: none;
         }
       }
-
-      /* Examples panel */
-      .examples-panel {
-        margin-top: 18px;
-        background: rgba(124, 109, 250, 0.06);
-        border: 1px solid rgba(124, 109, 250, 0.2);
-        border-radius: 12px;
-        padding: 16px 20px;
-      }
-      .examples-label {
-        font-size: 0.65rem;
-        color: var(--muted);
-        text-transform: uppercase;
-        letter-spacing: 1.5px;
-        font-weight: 700;
-        margin-bottom: 12px;
-      }
-      .example-row {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-        margin-bottom: 10px;
-      }
-      .example-row:last-child { margin-bottom: 0; }
-      .example-tag {
-        font-size: 0.6rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.8px;
-        padding: 2px 7px;
-        border-radius: 5px;
-        white-space: nowrap;
-        margin-top: 2px;
-        flex-shrink: 0;
-      }
-      .tag-inf  { background: rgba(91,196,250,0.15); color: var(--blue); }
-      .tag-ps   { background: rgba(248,87,166,0.15); color: var(--a2); }
-      .tag-pp   { background: rgba(57,232,160,0.15); color: var(--green); }
-      .example-text {
-        font-size: 0.85rem;
-        color: var(--text);
-        line-height: 1.5;
-      }
-      .example-text em {
-        font-style: normal;
-        font-weight: 700;
-        color: var(--accent);
-      }
-      .example-speak {
-        background: none;
-        border: none;
-        color: var(--muted);
-        cursor: pointer;
-        font-size: 0.85rem;
-        padding: 0 4px;
-        margin-top: 1px;
-        flex-shrink: 0;
-        transition: color 0.15s;
-      }
-      .example-speak:hover { color: var(--blue); }
     </style>
   </head>
   <body>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
     <div class="wrap">
+      <!-- XP bar -->
       <div class="xp-bar-wrap">
         <div class="level-badge" id="xp-level">LVL 1</div>
         <div class="xp-track">
@@ -1016,19 +1207,17 @@
           <div class="new-banner" id="new-banner" style="display: none">
             <span class="new-badge">New!</span>
             <span style="font-size: 0.82rem; color: var(--muted)"
-              >You're seeing this verb for the first time</span
+              >First time seeing this verb</span
             >
           </div>
-
           <button
             class="btn-show"
             id="btn-show-me"
             onclick="showAnswerFirst()"
             style="display: none"
           >
-            Show me all 3 forms first -- I'll memorise then type
+            &#128065; Show me both forms first — I'll memorise then type
           </button>
-
           <div class="show-me-panel" id="show-me-panel">
             <div class="show-me-label">Memorise these forms:</div>
             <div class="show-me-forms">
@@ -1057,15 +1246,15 @@
             </div>
             <div
               style="
-                margin-top: 12px;
+                margin-top: 10px;
                 display: flex;
-                align-items: center;
                 gap: 10px;
+                align-items: center;
                 flex-wrap: wrap;
               "
             >
               <span style="font-size: 0.78rem; color: var(--muted)"
-                >Got it? Now type below</span
+                >Got it? Now type below &#8595;</span
               >
               <button class="speak-btn" onclick="speakAll()">
                 &#128266; Hear all forms
@@ -1076,31 +1265,84 @@
           <div class="verb-display">
             <div class="verb-label">Infinitive</div>
             <div class="verb-main" id="verb-display">--</div>
-
             <div class="speak-row">
               <button
                 class="speak-btn"
                 id="btn-speak-inf"
-                onclick="speakVerb()"
+                onclick="speakWord(currentVerb)"
               >
                 &#128266; Hear it
               </button>
-              <button class="speak-btn" onclick="speakForm('ps')">
+              <button class="speak-btn" onclick="speakWord(currentPS)">
                 &#128266; Past Simple
               </button>
-              <button class="speak-btn" onclick="speakForm('pp')">
+              <button class="speak-btn" onclick="speakWord(currentPP)">
                 &#128266; Participle
               </button>
               <button class="speak-btn" onclick="speakAll()">
-                &#128266; All 3 forms
+                &#128266; All 3
               </button>
             </div>
-
-
-
-            <div style="height: 8px"></div>
+            <div style="height: 6px"></div>
             <div class="streak-badge" id="streak-badge" style="display: none">
               &#128293; Streak: <span id="streak-val">0</span>
+            </div>
+          </div>
+
+          <!-- Examples section -->
+          <div class="examples-section" id="examples-section">
+            <div class="examples-label">&#128218; EXAMPLES</div>
+            <div class="examples-wrapper" id="examples-wrapper">
+              <div class="examples-blur-wrap locked" id="examples-blur-wrap">
+                <div class="example-row ex-inf" id="ex-inf-row">
+                  <span class="ex-tag">INF</span>
+                  <span class="ex-text" id="ex-inf-text">--</span>
+                  <button
+                    class="ex-speak"
+                    onclick="
+                      speakWord(
+                        document.getElementById('ex-inf-text').textContent,
+                      )
+                    "
+                    title="Hear"
+                  >
+                    &#128266;
+                  </button>
+                </div>
+                <div class="example-row ex-past" id="ex-past-row">
+                  <span class="ex-tag">PAST</span>
+                  <span class="ex-text" id="ex-past-text">--</span>
+                  <button
+                    class="ex-speak"
+                    onclick="
+                      speakWord(
+                        document.getElementById('ex-past-text').textContent,
+                      )
+                    "
+                    title="Hear"
+                  >
+                    &#128266;
+                  </button>
+                </div>
+                <div class="example-row ex-perf" id="ex-perf-row">
+                  <span class="ex-tag">PERF</span>
+                  <span class="ex-text" id="ex-perf-text">--</span>
+                  <button
+                    class="ex-speak"
+                    onclick="
+                      speakWord(
+                        document.getElementById('ex-perf-text').textContent,
+                      )
+                    "
+                    title="Hear"
+                  >
+                    &#128266;
+                  </button>
+                </div>
+              </div>
+              <div class="locked-msg" id="locked-msg">
+                &#128274; Answer correctly to reveal examples
+              </div>
             </div>
           </div>
 
@@ -1138,27 +1380,6 @@
               <div class="hint-cost" id="hc-pp"></div>
             </div>
           </div>
-
-
-          <div class="examples-panel" id="examples-panel">
-            <div class="examples-label">📖 Examples</div>
-            <div class="example-row">
-              <span class="example-tag tag-inf">Inf</span>
-              <span class="example-text" id="ex-inf">--</span>
-              <button class="example-speak" onclick="speakExample('inf')" title="Listen">🔊</button>
-            </div>
-            <div class="example-row">
-              <span class="example-tag tag-ps">Past</span>
-              <span class="example-text" id="ex-ps">--</span>
-              <button class="example-speak" onclick="speakExample('ps')" title="Listen">🔊</button>
-            </div>
-            <div class="example-row">
-              <span class="example-tag tag-pp">Part</span>
-              <span class="example-text" id="ex-pp">--</span>
-              <button class="example-speak" onclick="speakExample('pp')" title="Listen">🔊</button>
-            </div>
-          </div>
-
           <div class="btn-row">
             <button class="btn btn-ghost" onclick="skipVerb()">Skip</button>
             <button class="btn btn-primary" onclick="submitAnswer()">
@@ -1171,9 +1392,38 @@
           <div class="fb-title" id="fb-title"></div>
           <div class="fb-forms" id="fb-forms"></div>
           <div class="fb-xp" id="fb-xp"></div>
-          <div class="fb-speak">
+          <div
+            class="fb-speak"
+            style="
+              display: flex;
+              gap: 8px;
+              flex-wrap: wrap;
+              align-items: center;
+            "
+          >
             <button class="fb-speak-btn" onclick="speakAll()">
-              &#128266; Hear correct pronunciation
+              &#128266; Hear pronunciation
+            </button>
+            <button
+              id="fb-next-btn"
+              style="
+                display: none;
+                background: var(--accent);
+                border: none;
+                color: #fff;
+                font-family: var(--sans);
+                font-weight: 700;
+                font-size: 0.75rem;
+                padding: 5px 16px;
+                border-radius: 8px;
+                cursor: pointer;
+              "
+              onclick="
+                hideFeedback();
+                loadNextVerb();
+              "
+            >
+              Next verb &rarr;
             </button>
           </div>
         </div>
@@ -1199,14 +1449,14 @@
             <div class="sl">Accuracy</div>
           </div>
         </div>
-        <div class="section-title">Hardest verbs -- practice these!</div>
+        <div class="section-title">&#9889; Hardest verbs</div>
         <div class="worst-list" id="worst-list"></div>
-        <div class="section-title">Achievements</div>
+        <div class="section-title">&#127942; Achievements</div>
         <div class="ach-grid" id="ach-grid"></div>
         <div class="danger-zone">
           <div>
             <strong>Reset all progress</strong>
-            <p>Erases scores, streaks, XP and achievements.</p>
+            <p>Erases XP, streaks and achievements.</p>
           </div>
           <button class="btn-danger" onclick="resetProgress()">Reset</button>
         </div>
@@ -1221,7 +1471,7 @@
               <span
                 style="
                   color: var(--muted);
-                  font-size: 0.75rem;
+                  font-size: 0.72rem;
                   font-weight: 400;
                 "
                 >(click row to hear)</span
@@ -1248,8 +1498,8 @@
                 <th>Infinitive</th>
                 <th>Past Simple</th>
                 <th>Past Participle</th>
-                <th>Correct</th>
-                <th>Errors</th>
+                <th>&#10003;</th>
+                <th>&#10007;</th>
                 <th>Status</th>
               </tr>
             </thead>
@@ -1260,16 +1510,21 @@
     </div>
 
     <div class="ach-popup" id="ach-popup">
-      <div class="ach-new">Achievement Unlocked!</div>
+      <div class="ach-new">&#127942; Achievement Unlocked!</div>
       <div class="ach-name" id="ach-popup-name"></div>
       <div class="ach-desc" id="ach-popup-desc"></div>
     </div>
 
     <script>
       const API = "http://localhost:5000/api";
+
+      // ── State ──────────────────────────────────────────────────────────────────────
       let currentVerb = null,
         currentPS = "",
-        currentPP = "";
+        currentPP = "",
+        currentExInf = "",
+        currentExPast = "",
+        currentExPerf = "";
       let lastVerb = null,
         allVerbData = [],
         currentFilter = "all";
@@ -1277,172 +1532,191 @@
         hintsPP = 0;
       let sessionCorrect = 0,
         sessionErrors = 0;
-      let autoplay = true;
 
-      // ══ SPEECH SYNTHESIS (ElevenLabs) ════════════════════════════════════════════
-      const ELEVENLABS_API_KEY =
-        "sk_28fe5f4b284ef86ab4efb977cb46715e3c96f32416721425";
-      const ELEVENLABS_VOICE_ID = "JBFqnCBsd6RMkjVDRZzb"; // George — British Male
-      let isSpeaking = false;
+      // ── ElevenLabs speech via C# proxy ─────────────────────────────────────────────
+      // ONLY called by button clicks — never automatically
+      const SPEAK_URL = "http://localhost:5000/api/speak";
+      let currentAudio = null;
       const speakQueue = [];
+      let speakBusy = false;
 
-      async function fetchAudio(text) {
-        const clean = text.split("/")[0].trim();
-        const res = await fetch(
-          `https://api.elevenlabs.io/v1/text-to-speech/${ELEVENLABS_VOICE_ID}`,
-          {
-            method: "POST",
-            headers: {
-              "xi-api-key": ELEVENLABS_API_KEY,
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              text: clean,
-              model_id: "eleven_multilingual_v2",
-              voice_settings: {
-                stability: 0.5,
-                similarity_boost: 0.75,
-                speed: 0.85,
-              },
-            }),
-          },
-        );
-        if (!res.ok) throw new Error("ElevenLabs error: " + res.status);
-        const blob = await res.blob();
-        return URL.createObjectURL(blob);
-      }
-
-      async function speak(text, onEnd) {
-        if (!text) {
+      async function _fetchAndPlay(text, onEnd) {
+        if (!text || text === "--") {
           if (onEnd) onEnd();
           return;
         }
+        const clean = text.split("/")[0].trim();
         try {
-          const url = await fetchAudio(text);
-          const audio = new Audio(url);
-          audio.onended = () => {
-            URL.revokeObjectURL(url);
+          const res = await fetch(SPEAK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: clean }),
+          });
+          if (!res.ok) {
+            console.warn("Speech error:", res.status);
+            speakBusy = false;
+            if (onEnd) onEnd();
+            return;
+          }
+          const blob = await res.blob();
+          if (blob.size === 0) {
+            speakBusy = false;
+            if (onEnd) onEnd();
+            return;
+          }
+          if (currentAudio) {
+            currentAudio.pause();
+            currentAudio.src = "";
+          }
+          currentAudio = new Audio(URL.createObjectURL(blob));
+          currentAudio.onended = () => {
+            speakBusy = false;
             if (onEnd) onEnd();
           };
-          audio.onerror = () => {
+          currentAudio.onerror = () => {
+            speakBusy = false;
             if (onEnd) onEnd();
           };
-          await audio.play();
+          currentAudio.play().catch((e) => {
+            console.warn("play() error:", e);
+            speakBusy = false;
+            if (onEnd) onEnd();
+          });
         } catch (e) {
-          console.error("TTS error:", e);
+          console.warn("fetch error:", e);
+          speakBusy = false;
           if (onEnd) onEnd();
         }
       }
 
-      function speakVerb() {
-        if (!currentVerb) return;
-        const btn = document.getElementById("btn-speak-inf");
-        btn.classList.add("speaking");
-        speak(currentVerb, () => btn.classList.remove("speaking"));
+      function _runQueue() {
+        if (!speakQueue.length) {
+          speakBusy = false;
+          return;
+        }
+        speakBusy = true;
+        const { text, gap } = speakQueue.shift();
+        _fetchAndPlay(text, () => {
+          if (speakQueue.length) setTimeout(_runQueue, gap);
+          else speakBusy = false;
+        });
       }
 
-      function speakForm(field) {
-        speak(field === "ps" ? currentPS : currentPP);
+      function cancelSpeech() {
+        speakQueue.length = 0;
+        speakBusy = false;
+        if (currentAudio) {
+          currentAudio.pause();
+          currentAudio.src = "";
+          currentAudio = null;
+        }
+      }
+
+      // Public — only call on user interaction
+      function speakWord(text) {
+        if (!text) return;
+        cancelSpeech();
+        speakQueue.push({ text, gap: 0 });
+        _runQueue();
       }
 
       function speakAll() {
         if (!currentVerb) return;
-        speak(currentVerb, () => {
-          setTimeout(
-            () =>
-              speak(currentPS, () => {
-                setTimeout(() => speak(currentPP), 700);
-              }),
-            700,
+        cancelSpeech();
+        [currentVerb, currentPS, currentPP].forEach((w) =>
+          speakQueue.push({ text: w, gap: 700 }),
+        );
+        _runQueue();
+      }
+
+      // ── Examples lock/unlock ───────────────────────────────────────────────────────
+      function lockExamples() {
+        document.getElementById("examples-blur-wrap").classList.add("locked");
+        document.getElementById("examples-wrapper").classList.add("locked");
+      }
+      function unlockExamples() {
+        document
+          .getElementById("examples-blur-wrap")
+          .classList.remove("locked");
+        document.getElementById("examples-wrapper").classList.remove("locked");
+      }
+
+      // ── Examples ──────────────────────────────────────────────────────────────────
+      function hl(sentence, word) {
+        if (!sentence || !word) return sentence || "";
+        const forms = word.split("/").map((w) => w.trim());
+        let out = sentence;
+        forms.forEach((f) => {
+          const escaped = f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          out = out.replace(
+            new RegExp("\\b" + escaped + "\\b", "gi"),
+            (m) => '<b style="color:#fff;font-weight:800">' + m + "</b>",
           );
         });
+        return out;
+      }
+      function fillExamples(exInf, exPast, exPerf, verb, ps, pp) {
+        document.getElementById("ex-inf-text").innerHTML =
+          hl(exInf, verb) || '<span style="color:var(--muted)">--</span>';
+        document.getElementById("ex-past-text").innerHTML =
+          hl(exPast, ps) || '<span style="color:var(--muted)">--</span>';
+        document.getElementById("ex-perf-text").innerHTML =
+          hl(exPerf, pp) || '<span style="color:var(--muted)">--</span>';
       }
 
-      function initVoice() {} // ElevenLabs не требует инициализации
-
-
-      // ══ VERB EXAMPLES ═════════════════════════════════════════════════════════════
-      const VERB_EXAMPLES = {
-        "be":         ["I want to <em>be</em> a doctor someday.", "She <em>was</em> very tired after work.", "They have <em>been</em> friends for years."],
-        "begin":      ["Let's <em>begin</em> the lesson now.", "The movie <em>began</em> at eight o'clock.", "I have <em>begun</em> learning Spanish."],
-        "break":      ["Try not to <em>break</em> the glass.", "He <em>broke</em> his leg during the game.", "She has <em>broken</em> three plates today."],
-        "bring":      ["Can you <em>bring</em> some water?", "She <em>brought</em> flowers to the party.", "He has <em>brought</em> his guitar again."],
-        "buy":        ["I need to <em>buy</em> some milk.", "She <em>bought</em> a new dress yesterday.", "We have <em>bought</em> our tickets already."],
-        "build":      ["They want to <em>build</em> a house.", "He <em>built</em> a shelf last weekend.", "She has <em>built</em> a successful career."],
-        "choose":     ["You can <em>choose</em> any colour you like.", "He <em>chose</em> the red one.", "I have <em>chosen</em> to study abroad."],
-        "come":       ["Please <em>come</em> inside, it's cold.", "She <em>came</em> home very late.", "Has he <em>come</em> back yet?"],
-        "cost":       ["How much does it <em>cost</em>?", "The bag <em>cost</em> fifty euros.", "It has <em>cost</em> us a lot of time."],
-        "cut":        ["Please <em>cut</em> the bread for me.", "She <em>cut</em> her finger while cooking.", "He has <em>cut</em> his hair short."],
-        "do":         ["What do you want to <em>do</em> today?", "She <em>did</em> her homework quickly.", "Have you <em>done</em> the dishes yet?"],
-        "draw":       ["I love to <em>draw</em> portraits.", "He <em>drew</em> a map for us.", "She has <em>drawn</em> many beautiful pictures."],
-        "drive":      ["Can you <em>drive</em> me to the station?", "He <em>drove</em> for six hours straight.", "She has <em>driven</em> across the country."],
-        "eat":        ["Let's <em>eat</em> something before we go.", "We <em>ate</em> pizza for dinner.", "I haven't <em>eaten</em> anything all day."],
-        "feel":       ["I <em>feel</em> much better today.", "She <em>felt</em> nervous before the exam.", "He has <em>felt</em> lonely since moving here."],
-        "find":       ["I can't <em>find</em> my keys anywhere.", "She <em>found</em> a wallet on the street.", "Have you <em>found</em> what you were looking for?"],
-        "get":        ["I need to <em>get</em> some sleep.", "He <em>got</em> a new job last month.", "She has <em>got</em> a lot of experience."],
-        "give":       ["Can you <em>give</em> me a hand?", "He <em>gave</em> her a beautiful gift.", "I have <em>given</em> you enough chances."],
-        "go":         ["Let's <em>go</em> to the cinema tonight.", "She <em>went</em> to Paris last summer.", "Have you ever <em>gone</em> skydiving?"],
-        "have":       ["I <em>have</em> two brothers.", "We <em>had</em> a great time at the party.", "She has <em>had</em> this phone for years."],
-        "hear":       ["Did you <em>hear</em> that noise?", "I <em>heard</em> a strange sound last night.", "Have you <em>heard</em> the news?"],
-        "hold":       ["Please <em>hold</em> my bag for a second.", "She <em>held</em> the baby carefully.", "He has <em>held</em> this position for ten years."],
-        "keep":       ["<em>Keep</em> the change, please.", "She <em>kept</em> all my old letters.", "He has <em>kept</em> his promise."],
-        "know":       ["Do you <em>know</em> the answer?", "She <em>knew</em> him from university.", "I have <em>known</em> him for twenty years."],
-        "leave":      ["What time do you <em>leave</em> for work?", "He <em>left</em> without saying goodbye.", "She has <em>left</em> the company."],
-        "lead":       ["Can you <em>lead</em> the way?", "She <em>led</em> the team to victory.", "He has <em>led</em> this project from the start."],
-        "let":        ["<em>Let</em> me help you with that.", "She <em>let</em> him borrow her car.", "He has <em>let</em> me down again."],
-        "lie":        ["I like to <em>lie</em> in the grass.", "The cat <em>lay</em> on the warm floor.", "She has <em>lain</em> in bed all morning."],
-        "lose":       ["I always <em>lose</em> at chess.", "He <em>lost</em> his passport in Rome.", "We have <em>lost</em> too much time already."],
-        "make":       ["Can you <em>make</em> some coffee?", "She <em>made</em> a delicious cake.", "He has <em>made</em> a huge mistake."],
-        "mean":       ["What does this word <em>mean</em>?", "I <em>meant</em> to call you yesterday.", "She has always <em>meant</em> well."],
-        "meet":       ["Nice to <em>meet</em> you!", "We <em>met</em> at a conference in Berlin.", "Have you <em>met</em> my sister?"],
-        "pay":        ["Can I <em>pay</em> by card?", "She <em>paid</em> for everyone's lunch.", "Have you <em>paid</em> the electricity bill?"],
-        "put":        ["<em>Put</em> your bag on the table.", "He <em>put</em> the keys in his pocket.", "She has <em>put</em> a lot of effort into this."],
-        "run":        ["I <em>run</em> five kilometres every morning.", "She <em>ran</em> to catch the bus.", "He has <em>run</em> three marathons."],
-        "say":        ["What did you <em>say</em>?", "She <em>said</em> she would be late.", "He has <em>said</em> nothing about it."],
-        "see":        ["Can you <em>see</em> the mountain from here?", "I <em>saw</em> a great film last night.", "Have you <em>seen</em> my glasses?"],
-        "sell":       ["Do they <em>sell</em> coffee here?", "She <em>sold</em> her old bike.", "He has <em>sold</em> over a million books."],
-        "send":       ["I'll <em>send</em> you the details.", "She <em>sent</em> me a postcard from Japan.", "Have you <em>sent</em> the email yet?"],
-        "set":        ["Let's <em>set</em> a time to meet.", "He <em>set</em> a new world record.", "She has <em>set</em> high standards for herself."],
-        "sit":        ["Please <em>sit</em> down and relax.", "We <em>sat</em> by the river for hours.", "He has <em>sat</em> at the same desk for years."],
-        "speak":      ["Do you <em>speak</em> any other languages?", "She <em>spoke</em> to the manager about it.", "He has <em>spoken</em> at many conferences."],
-        "spend":      ["How do you like to <em>spend</em> your weekends?", "We <em>spent</em> three weeks in Italy.", "She has <em>spent</em> all her savings."],
-        "stand":      ["I can't <em>stand</em> waiting in queues.", "We <em>stood</em> outside in the rain.", "He has <em>stood</em> by his decision."],
-        "take":       ["Can you <em>take</em> a photo of us?", "She <em>took</em> the train to work.", "I have <em>taken</em> this route many times."],
-        "teach":      ["She wants to <em>teach</em> children.", "He <em>taught</em> maths for thirty years.", "She has <em>taught</em> me so much."],
-        "tell":       ["Can you <em>tell</em> me the time?", "He <em>told</em> a very funny story.", "She has <em>told</em> him the truth."],
-        "think":      ["I need to <em>think</em> about it.", "She <em>thought</em> the test was easy.", "Have you <em>thought</em> about your future?"],
-        "understand": ["Do you <em>understand</em> the question?", "I <em>understood</em> nothing at the lecture.", "She has <em>understood</em> the situation perfectly."],
-        "wear":       ["What should I <em>wear</em> tonight?", "He <em>wore</em> a suit to the interview.", "She has <em>worn</em> that dress before."],
-        "win":        ["I hope we <em>win</em> today!", "Our team <em>won</em> the championship.", "She has <em>won</em> three gold medals."],
-        "write":      ["I want to <em>write</em> a novel one day.", "He <em>wrote</em> her a long letter.", "She has <em>written</em> ten books."],
-      };
-
-      let currentExamples = ["--", "--", "--"];
-
-      function loadExamples(verb) {
-        const ex = VERB_EXAMPLES[verb] || ["--", "--", "--"];
-        currentExamples = ex;
-        document.getElementById("ex-inf").innerHTML = ex[0];
-        document.getElementById("ex-ps").innerHTML  = ex[1];
-        document.getElementById("ex-pp").innerHTML  = ex[2];
+      // ── Reward sound (Web Audio — no API credits) ──────────────────────────────────
+      function playCorrectSound() {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6
+          notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, ctx.currentTime);
+            gain.gain.setValueAtTime(0, ctx.currentTime);
+            gain.gain.linearRampToValueAtTime(
+              0.18,
+              ctx.currentTime + i * 0.1 + 0.01,
+            );
+            gain.gain.exponentialRampToValueAtTime(
+              0.001,
+              ctx.currentTime + i * 0.1 + 0.25,
+            );
+            osc.start(ctx.currentTime + i * 0.1);
+            osc.stop(ctx.currentTime + i * 0.1 + 0.3);
+          });
+        } catch (e) {}
+      }
+      function playErrorSound() {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(
+            110,
+            ctx.currentTime + 0.3,
+          );
+          gain.gain.setValueAtTime(0.15, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+          osc.start(ctx.currentTime);
+          osc.stop(ctx.currentTime + 0.4);
+        } catch (e) {}
       }
 
-      function speakExample(form) {
-        const idx = form === "inf" ? 0 : form === "ps" ? 1 : 2;
-        const html = currentExamples[idx];
-        // Strip HTML tags for TTS
-        const plain = html.replace(/<[^>]+>/g, "");
-        speak(plain);
-      }
-
-      // ══ INIT ══════════════════════════════════════════════════════════════════════
+      // ── Init ───────────────────────────────────────────────────────────────────────
       async function init() {
-        initVoice();
         await loadStats();
         await loadNextVerb();
       }
 
-      // ══ NAVIGATION ════════════════════════════════════════════════════════════════
+      // ── Navigation ─────────────────────────────────────────────────────────────────
       function showPage(name, btn) {
         document
           .querySelectorAll(".page")
@@ -1456,16 +1730,26 @@
         if (name === "all") loadAllVerbs();
       }
 
-      // ══ LOAD NEXT VERB ════════════════════════════════════════════════════════════
+      // ── Load verb ──────────────────────────────────────────────────────────────────
       async function loadNextVerb() {
+        cancelSpeech(); // stop any playing audio
         const url = lastVerb ? API + "/next?last=" + lastVerb : API + "/next";
         const res = await fetch(url);
         const d = await res.json();
-
         currentVerb = d.verb;
         currentPS = d.pastSimple;
         currentPP = d.pastParticiple;
-        loadExamples(currentVerb);
+        currentExInf = d.exInf || "";
+        currentExPast = d.exPast || "";
+        currentExPerf = d.exPerf || "";
+        fillExamples(
+          d.exInf,
+          d.exPast,
+          d.exPerf,
+          d.verb,
+          d.pastSimple,
+          d.pastParticiple,
+        );
         hintsPS = 0;
         hintsPP = 0;
 
@@ -1481,6 +1765,7 @@
         document.getElementById("hint-ps").classList.remove("depleted");
         document.getElementById("hint-pp").classList.remove("depleted");
         document.getElementById("show-me-panel").classList.remove("visible");
+        lockExamples();
 
         const sb = document.getElementById("streak-badge");
         if (d.streak > 0) {
@@ -1508,16 +1793,16 @@
           300,
         );
         document.getElementById("inp-ps").focus();
-
-        // Auto-pronounce disabled -- user controls playback manually
+        // NO auto-play — saves API credits
       }
 
       function showAnswerFirst() {
         document.getElementById("show-me-panel").classList.add("visible");
         document.getElementById("btn-show-me").style.display = "none";
+        // No auto-speak — user clicks the button if they want to hear
       }
 
-      // ══ HINTS ══════════════════════════════════════════════════════════════════════
+      // ── Hints — NO speaking ────────────────────────────────────────────────────────
       function giveHint(field) {
         const isPS = field === "ps";
         const correct = isPS ? currentPS : currentPP;
@@ -1525,7 +1810,6 @@
         const inp = document.getElementById("inp-" + field);
         const hcEl = document.getElementById("hc-" + field);
         const count = isPS ? hintsPS : hintsPP;
-
         if (count >= target.length) {
           document.getElementById("hint-" + field).classList.add("depleted");
           return;
@@ -1535,11 +1819,10 @@
         const newCount = isPS ? hintsPS : hintsPP;
         inp.value = target.slice(0, newCount);
         inp.focus();
-        speak(inp.value); // speak what's revealed so far
-
+        // NO speech — saves API credits
         const total = hintsPS + hintsPP;
         const penalty = total <= 1 ? "-4 XP" : total <= 2 ? "-7 XP" : "-9 XP";
-        hcEl.textContent = "Hint used: " + penalty + " on correct";
+        hcEl.textContent = "Hint: " + penalty + " on correct";
         if (newCount >= target.length)
           document.getElementById("hint-" + field).classList.add("depleted");
       }
@@ -1552,8 +1835,13 @@
         }
       }
 
-      // ══ SUBMIT ════════════════════════════════════════════════════════════════════
+      // ── Submit ─────────────────────────────────────────────────────────────────────
       async function submitAnswer() {
+        if (document.getElementById("feedback").classList.contains("show")) {
+          hideFeedback();
+          await loadNextVerb();
+          return;
+        }
         const ps = document.getElementById("inp-ps").value.trim();
         const pp = document.getElementById("inp-pp").value.trim();
         if (!ps || !pp) return;
@@ -1580,8 +1868,8 @@
         const fb = document.getElementById("feedback");
         fb.className = "feedback show " + (d.correct ? "ok" : "bad");
         document.getElementById("fb-title").textContent = d.correct
-          ? "Correct!"
-          : "Not quite:";
+          ? "✓ Correct!"
+          : "✗ Not quite:";
         document.getElementById("fb-forms").innerHTML =
           "<b>" +
           currentVerb +
@@ -1598,8 +1886,11 @@
           : "";
 
         if (d.correct) {
+          playCorrectSound();
           showXPFloat("+" + d.xpGained + " XP");
+          unlockExamples();
         } else {
+          playErrorSound();
           document.getElementById("practice-card").classList.add("shake");
           setTimeout(
             () =>
@@ -1608,35 +1899,40 @@
                 .classList.remove("shake"),
             400,
           );
-
         }
 
         updateXPBar(d.level, d.xpInLevel, d.xpForLevel);
-        if (d.newAchievements && d.newAchievements.length)
-          showAchievements(d.newAchievements);
+        if (d.newAchievements?.length) showAchievements(d.newAchievements);
         if (d.correct) sessionCorrect++;
         else sessionErrors++;
         updateMiniStats(sessionCorrect, sessionErrors);
-
+        document.getElementById("s-mastered").textContent = d.level;
         lastVerb = currentVerb;
-        if (d.correct)
+        if (d.correct) {
           setTimeout(async () => {
             hideFeedback();
             await loadNextVerb();
-          }, 1600);
+          }, 15000);
+        } else {
+          // Show "Next" button in feedback so user can read the correct forms
+          document.getElementById("fb-next-btn").style.display = "inline-block";
+        }
       }
 
       function hideFeedback() {
         document.getElementById("feedback").className = "feedback";
+        document.getElementById("fb-next-btn").style.display = "none";
       }
+
+      // ── Skip — properly cancels speech ────────────────────────────────────────────
       async function skipVerb() {
-        synth.cancel();
+        cancelSpeech(); // ← was crashing before (called synth.cancel which didn't exist)
         lastVerb = currentVerb;
         hideFeedback();
         await loadNextVerb();
       }
 
-      // ══ XP ════════════════════════════════════════════════════════════════════════
+      // ── XP ─────────────────────────────────────────────────────────────────────────
       function updateXPBar(level, xpInLevel, xpForLevel) {
         document.getElementById("xp-level").textContent = "LVL " + level;
         const pct =
@@ -1660,7 +1956,7 @@
           t > 0 ? Math.round((correct / t) * 100) + "%" : "--";
       }
 
-      // ══ STATS ═════════════════════════════════════════════════════════════════════
+      // ── Stats ──────────────────────────────────────────────────────────────────────
       async function loadStats() {
         const res = await fetch(API + "/stats");
         const d = await res.json();
@@ -1668,7 +1964,6 @@
         updateXPBar(d.level, d.xpInLevel, d.xpForLevel);
         document.getElementById("s-mastered").textContent = d.mastered;
       }
-
       async function loadStatsPage() {
         const res = await fetch(API + "/stats");
         const d = await res.json();
@@ -1679,54 +1974,48 @@
         document.getElementById("ss-accuracy").textContent = d.accuracy
           ? d.accuracy + "%"
           : "--";
-
         const wl = document.getElementById("worst-list");
-        wl.innerHTML =
-          d.worstVerbs.length === 0
-            ? '<div style="color:var(--muted);font-size:.82rem">No errors yet -- great job!</div>'
-            : d.worstVerbs
-                .map(
-                  (v) =>
-                    '<div class="worst-card" onclick="speak(\'' +
-                    v.verb +
-                    '\')" title="Click to hear">' +
-                    '<div class="wv">' +
-                    v.verb +
-                    "</div>" +
-                    '<div class="wf">' +
-                    v.pastSimple +
-                    " &middot; " +
-                    v.pastParticiple +
-                    "</div>" +
-                    '<div class="we">x ' +
-                    v.errors +
-                    " error" +
-                    (v.errors !== 1 ? "s" : "") +
-                    " &middot; streak: " +
-                    v.streak +
-                    "</div>" +
-                    "</div>",
-                )
-                .join("");
-
-        const ag = document.getElementById("ach-grid");
-        ag.innerHTML = d.allAchievements
+        wl.innerHTML = !d.worstVerbs.length
+          ? '<div style="color:var(--muted);font-size:.82rem;padding:8px">No errors yet!</div>'
+          : d.worstVerbs
+              .map(
+                (v) =>
+                  '<div class="worst-card" onclick="speakWord(\'' +
+                  v.verb +
+                  "')\">" +
+                  '<div class="wv">' +
+                  v.verb +
+                  "</div>" +
+                  '<div class="wf">' +
+                  v.pastSimple +
+                  " &middot; " +
+                  v.pastParticiple +
+                  "</div>" +
+                  '<div class="we">&#10007; ' +
+                  v.errors +
+                  " error" +
+                  (v.errors !== 1 ? "s" : "") +
+                  " &middot; streak: " +
+                  v.streak +
+                  "</div>" +
+                  "</div>",
+              )
+              .join("");
+        document.getElementById("ach-grid").innerHTML = d.allAchievements
           .map(
             (a) =>
               '<div class="ach-card ' +
               (a.unlocked ? "unlocked" : "") +
-              '">' +
-              '<div class="an">' +
+              '"><div class="an">' +
               a.name +
-              "</div>" +
-              '<div class="ad">' +
+              '</div><div class="ad">' +
               a.description +
               "</div></div>",
           )
           .join("");
       }
 
-      // ══ ACHIEVEMENTS ══════════════════════════════════════════════════════════════
+      // ── Achievements ───────────────────────────────────────────────────────────────
       let achQueue = [],
         achShowing = false;
       function showAchievements(list) {
@@ -1740,21 +2029,21 @@
         }
         achShowing = true;
         const a = achQueue.shift();
-        const popup = document.getElementById("ach-popup");
+        const p = document.getElementById("ach-popup");
         document.getElementById("ach-popup-name").textContent = a.name;
         document.getElementById("ach-popup-desc").textContent = a.description;
-        popup.classList.add("show");
+        p.classList.add("show");
         setTimeout(() => {
-          popup.classList.remove("show");
+          p.classList.remove("show");
           setTimeout(nextAch, 500);
         }, 3500);
       }
 
-      // ══ ALL VERBS TABLE ═══════════════════════════════════════════════════════════
+      // ── All verbs ──────────────────────────────────────────────────────────────────
       async function loadAllVerbs() {
         if (!allVerbData.length) {
-          const res = await fetch(API + "/stats");
-          const d = await res.json();
+          const r = await fetch(API + "/stats");
+          const d = await r.json();
           allVerbData = d.allVerbStats;
         }
         renderTable();
@@ -1785,16 +2074,14 @@
                     ? '<span class="badge br">Needs work</span>'
                     : '<span class="badge by">Learning</span>';
             return (
-              "<tr onclick=\"speak('" +
+              "<tr onclick=\"speakWord('" +
               v.verb +
-              '\')" style="cursor:pointer" title="Click to hear">' +
+              '\')" style="cursor:pointer">' +
               '<td class="vc">' +
               v.verb +
-              "</td>" +
-              "<td>" +
+              "</td><td>" +
               v.pastSimple +
-              "</td>" +
-              "<td>" +
+              "</td><td>" +
               v.pastParticiple +
               "</td>" +
               '<td style="color:var(--green)">' +
@@ -1813,14 +2100,9 @@
           .join("");
       }
 
-      // ══ RESET ═════════════════════════════════════════════════════════════════════
+      // ── Reset ──────────────────────────────────────────────────────────────────────
       async function resetProgress() {
-        if (
-          !confirm(
-            "Reset ALL progress? XP, streaks and achievements will be lost.",
-          )
-        )
-          return;
+        if (!confirm("Reset ALL progress?")) return;
         await fetch(API + "/reset", { method: "POST" });
         sessionCorrect = 0;
         sessionErrors = 0;

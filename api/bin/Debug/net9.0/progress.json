@@ -1,21 +1,21 @@
 {
-  "begin": {
-    "TotalAttempts": 2,
+  "sit": {
+    "TotalAttempts": 1,
     "Correct": 1,
-    "Errors": 1,
+    "Errors": 0,
     "Streak": 1
   },
-  "buy": {
+  "sell": {
     "TotalAttempts": 3,
-    "Correct": 1,
-    "Errors": 2,
-    "Streak": 1
-  },
-  "build": {
-    "TotalAttempts": 2,
-    "Correct": 1,
+    "Correct": 2,
     "Errors": 1,
     "Streak": 1
+  },
+  "feel": {
+    "TotalAttempts": 8,
+    "Correct": 6,
+    "Errors": 2,
+    "Streak": 6
   },
   "go": {
     "TotalAttempts": 1,
@@ -23,49 +23,31 @@
     "Errors": 0,
     "Streak": 1
   },
-  "cost": {
+  "run": {
     "TotalAttempts": 1,
     "Correct": 1,
     "Errors": 0,
     "Streak": 1
   },
-  "know": {
-    "TotalAttempts": 5,
-    "Correct": 1,
-    "Errors": 4,
-    "Streak": 1
-  },
-  "lie": {
+  "stand": {
     "TotalAttempts": 2,
-    "Correct": 1,
-    "Errors": 1,
-    "Streak": 1
+    "Correct": 2,
+    "Errors": 0,
+    "Streak": 2
   },
-  "bring": {
+  "come": {
     "TotalAttempts": 1,
-    "Correct": 0,
-    "Errors": 1,
-    "Streak": 0
-  },
-  "hear": {
-    "TotalAttempts": 2,
     "Correct": 1,
-    "Errors": 1,
+    "Errors": 0,
     "Streak": 1
   },
-  "tell": {
+  "say": {
     "TotalAttempts": 2,
-    "Correct": 1,
-    "Errors": 1,
-    "Streak": 1
+    "Correct": 2,
+    "Errors": 0,
+    "Streak": 2
   },
-  "choose": {
-    "TotalAttempts": 2,
-    "Correct": 1,
-    "Errors": 1,
-    "Streak": 1
-  },
-  "find": {
+  "speak": {
     "TotalAttempts": 1,
     "Correct": 1,
     "Errors": 0,
@@ -77,17 +59,101 @@
     "Errors": 0,
     "Streak": 1
   },
+  "make": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "understand": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "hear": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "know": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "lead": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
   "win": {
     "TotalAttempts": 2,
     "Correct": 1,
     "Errors": 1,
     "Streak": 1
   },
-  "mean": {
-    "TotalAttempts": 2,
+  "choose": {
+    "TotalAttempts": 1,
     "Correct": 1,
-    "Errors": 1,
+    "Errors": 0,
     "Streak": 1
+  },
+  "find": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "drive": {
+    "TotalAttempts": 7,
+    "Correct": 5,
+    "Errors": 2,
+    "Streak": 5
+  },
+  "begin": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "build": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "think": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "take": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "bring": {
+    "TotalAttempts": 2,
+    "Correct": 2,
+    "Errors": 0,
+    "Streak": 2
+  },
+  "let": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "keep": {
+    "TotalAttempts": 9,
+    "Correct": 6,
+    "Errors": 3,
+    "Streak": 2
   },
   "cut": {
     "TotalAttempts": 1,
@@ -95,16 +161,148 @@
     "Errors": 0,
     "Streak": 1
   },
-  "say": {
-    "TotalAttempts": 2,
+  "write": {
+    "TotalAttempts": 1,
     "Correct": 1,
-    "Errors": 1,
+    "Errors": 0,
     "Streak": 1
   },
   "see": {
-    "TotalAttempts": 2,
+    "TotalAttempts": 1,
     "Correct": 1,
-    "Errors": 1,
+    "Errors": 0,
     "Streak": 1
+  },
+  "hold": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "break": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "have": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "eat": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "meet": {
+    "TotalAttempts": 2,
+    "Correct": 2,
+    "Errors": 0,
+    "Streak": 2
+  },
+  "set": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "mean": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "pay": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "put": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "lie": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "cost": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "spend": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "draw": {
+    "TotalAttempts": 3,
+    "Correct": 2,
+    "Errors": 1,
+    "Streak": 2
+  },
+  "tell": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "give": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "buy": {
+    "TotalAttempts": 4,
+    "Correct": 4,
+    "Errors": 0,
+    "Streak": 4
+  },
+  "wear": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "send": {
+    "TotalAttempts": 2,
+    "Correct": 2,
+    "Errors": 0,
+    "Streak": 2
+  },
+  "get": {
+    "TotalAttempts": 57,
+    "Correct": 57,
+    "Errors": 0,
+    "Streak": 57
+  },
+  "do": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "lose": {
+    "TotalAttempts": 1,
+    "Correct": 1,
+    "Errors": 0,
+    "Streak": 1
+  },
+  "be": {
+    "TotalAttempts": 4,
+    "Correct": 3,
+    "Errors": 1,
+    "Streak": 3
   }
 }

@@ -1,9 +1,18 @@
 {
-  "TotalXP": 109,
-  "CurrentStreak": 1,
-  "MaxStreak": 3,
-  "NoHintStreak": 1,
+  "TotalXP": 1586,
+  "CurrentStreak": 58,
+  "MaxStreak": 58,
+  "NoHintStreak": 58,
   "UnlockedAchievements": [
-    "first_step"
+    "first_step",
+    "on_fire",
+    "no_hints_5",
+    "unstoppable",
+    "scholar",
+    "no_hints_10",
+    "veteran",
+    "master_5",
+    "level_5",
+    "centurion"
   ]
 }

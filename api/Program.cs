@@ -13,32 +13,58 @@ app.UseStaticFiles();
 
 static List<Verb> GetAllVerbs() => new()
 {
-    new("be","was/were","been"),new("begin","began","begun"),
-    new("break","broke","broken"),new("bring","brought","brought"),
-    new("buy","bought","bought"),new("build","built","built"),
-    new("choose","chose","chosen"),new("come","came","come"),
-    new("cost","cost","cost"),new("cut","cut","cut"),
-    new("do","did","done"),new("draw","drew","drawn"),
-    new("drive","drove","driven"),new("eat","ate","eaten"),
-    new("feel","felt","felt"),new("find","found","found"),
-    new("get","got","got"),new("give","gave","given"),
-    new("go","went","gone"),new("have","had","had"),
-    new("hear","heard","heard"),new("hold","held","held"),
-    new("keep","kept","kept"),new("know","knew","known"),
-    new("leave","left","left"),new("lead","led","led"),
-    new("let","let","let"),new("lie","lay","lain"),
-    new("lose","lost","lost"),new("make","made","made"),
-    new("mean","meant","meant"),new("meet","met","met"),
-    new("pay","paid","paid"),new("put","put","put"),
-    new("run","ran","run"),new("say","said","said"),
-    new("see","saw","seen"),new("sell","sold","sold"),
-    new("send","sent","sent"),new("set","set","set"),
-    new("sit","sat","sat"),new("speak","spoke","spoken"),
-    new("spend","spent","spent"),new("stand","stood","stood"),
-    new("take","took","taken"),new("teach","taught","taught"),
-    new("tell","told","told"),new("think","thought","thought"),
-    new("understand","understood","understood"),new("wear","wore","worn"),
-    new("win","won","won"),new("write","wrote","written"),
+    new("be",         "was/were",   "been",        "She is a great teacher.",             "He was very tired yesterday.",          "They have been friends for years."),
+    new("begin",      "began",      "begun",       "Let's begin the lesson.",             "She began to cry.",                     "The meeting has just begun."),
+    new("break",      "broke",      "broken",      "Don't break the rules.",              "He broke his leg last winter.",         "Someone has broken the window."),
+    new("bring",      "brought",    "brought",     "Please bring your passport.",         "She brought flowers to the party.",     "He has brought good news."),
+    new("buy",        "bought",     "bought",      "I need to buy groceries.",            "They bought a new car last year.",      "She has bought a house."),
+    new("build",      "built",      "built",       "We want to build a house.",           "They built the bridge in 1990.",        "He has built a successful company."),
+    new("choose",     "chose",      "chosen",      "You can choose any color.",           "She chose the red dress.",             "He has chosen a difficult path."),
+    new("come",       "came",       "come",        "Please come to the party.",           "She came home late last night.",       "The train has just come."),
+    new("cost",       "cost",       "cost",        "How much does it cost?",              "The repairs cost a lot of money.",     "It has cost us everything."),
+    new("cut",        "cut",        "cut",         "Please cut the bread.",               "She cut her finger while cooking.",    "He has cut the grass already."),
+    new("do",         "did",        "done",        "I need to do my homework.",           "She did a great job yesterday.",       "He has done everything he can."),
+    new("draw",       "drew",       "drawn",       "Can you draw a map?",                 "The artist drew a beautiful portrait.","She has drawn many sketches."),
+    new("drive",      "drove",      "driven",      "I drive to work every day.",          "He drove all night to get there.",     "She has driven across the country."),
+    new("eat",        "ate",        "eaten",       "We eat dinner at seven.",             "They ate pizza last Friday.",          "Have you eaten breakfast yet?"),
+    new("feel",       "felt",       "felt",        "I feel much better today.",           "She felt nervous before the exam.",    "He has felt this way before."),
+    new("find",       "found",      "found",       "I can't find my keys.",               "She found a wallet on the street.",    "They have found a solution."),
+    new("get",        "got",        "got",         "I need to get some sleep.",           "He got a new job last month.",         "She has got everything ready."),
+    new("give",       "gave",       "given",       "Give me a hand, please.",             "She gave him a birthday present.",     "He has given his best."),
+    new("go",         "went",       "gone",        "I go to the gym every morning.",      "They went to Paris last summer.",      "She has gone to the store."),
+    new("have",       "had",        "had",         "I have two cats.",                    "She had a headache yesterday.",        "He has had many adventures."),
+    new("hear",       "heard",      "heard",       "Can you hear the music?",             "I heard a strange noise last night.",  "She has heard the news already."),
+    new("hold",       "held",       "held",        "Hold the door open, please.",         "He held her hand tightly.",            "The event has been held twice."),
+    new("keep",       "kept",       "kept",        "Keep the change.",                    "She kept all his letters.",            "He has kept his promise."),
+    new("know",       "knew",       "known",       "Do you know the answer?",             "She knew the truth all along.",        "He has known her for years."),
+    new("leave",      "left",       "left",        "I leave for work at eight.",          "They left the party early.",           "She has left the building."),
+    new("lead",       "led",        "led",         "He likes to lead the team.",          "She led the project last year.",       "He has led many expeditions."),
+    new("let",        "let",        "let",         "Let me help you.",                    "She let him borrow her car.",          "He has let the cat out."),
+    new("lie",        "lay",        "lain",        "I need to lie down.",                 "The dog lay on the floor all day.",    "She has lain awake all night."),
+    new("lose",       "lost",       "lost",        "Don't lose your ticket.",             "He lost his wallet on the train.",     "She has lost a lot of weight."),
+    new("make",       "made",       "made",        "Can you make some tea?",              "She made a delicious cake.",           "He has made a huge mistake."),
+    new("mean",       "meant",      "meant",       "What do you mean by that?",           "I meant to call you earlier.",         "She has meant every word."),
+    new("meet",       "met",        "met",         "Let's meet for lunch.",               "They met at a coffee shop.",           "Have you met my sister?"),
+    new("pay",        "paid",       "paid",        "I need to pay the bill.",             "She paid for dinner last time.",       "He has paid all his debts."),
+    new("put",        "put",        "put",         "Put your phone away.",                "She put the baby to sleep.",           "He has put a lot of effort in."),
+    new("run",        "ran",        "run",         "I run five kilometres every morning.","She ran a marathon last year.",        "He has run this route many times."),
+    new("say",        "said",       "said",        "What did you say?",                   "She said she would be late.",          "He has said nothing about it."),
+    new("see",        "saw",        "seen",        "I can see the mountains from here.",  "We saw a great film last night.",      "Have you seen my glasses?"),
+    new("sell",       "sold",       "sold",        "They sell fresh bread here.",         "She sold her old car last week.",      "He has sold thousands of books."),
+    new("send",       "sent",       "sent",        "Please send me the file.",            "She sent him a message this morning.", "He has sent the report already."),
+    new("set",        "set",        "set",         "Set the alarm for six.",              "She set a new world record.",          "He has set high goals."),
+    new("sit",        "sat",        "sat",         "Please sit down.",                    "They sat by the fire all evening.",    "She has sat there for hours."),
+    new("speak",      "spoke",      "spoken",      "Do you speak any other languages?",   "He spoke at the conference.",          "She has spoken to the manager."),
+    new("spend",      "spent",      "spent",       "I spend too much on coffee.",         "They spent the weekend at the beach.", "He has spent all his savings."),
+    new("stand",      "stood",      "stood",       "Please stand up.",                    "We stood in line for an hour.",        "She has stood by him through everything."),
+    new("take",       "took",       "taken",       "Take an umbrella just in case.",      "She took a taxi to the airport.",      "He has taken the wrong road."),
+    new("teach",      "taught",     "taught",      "She loves to teach children.",        "He taught English for ten years.",     "She has taught hundreds of students."),
+    new("tell",       "told",       "told",        "Tell me a story.",                    "She told him the truth.",              "He has told everyone the news."),
+    new("think",      "thought",    "thought",     "I think you are right.",              "She thought about it all night.",      "He has thought of a great idea."),
+    new("understand", "understood", "understood",  "Do you understand the question?",     "She understood the problem immediately.","He has finally understood the lesson."),
+    new("wear",       "wore",       "worn",        "What should I wear tonight?",         "She wore a beautiful red dress.",      "He has worn that jacket every day."),
+    new("win",        "won",        "won",         "We can win this game.",               "They won the championship last year.", "She has won three gold medals."),
+    new("write",      "wrote",      "written",     "I write in my journal every night.",  "He wrote a letter to his parents.",   "She has written three novels."),
 };
 
 // ── Persistence ────────────────────────────────────────────────────────────────
@@ -182,6 +208,9 @@ app.MapGet("/api/next", (string? last) =>
         errors = vp.Errors,
         correct = vp.Correct,
         streak = vp.Streak,
+        exInf = verb.ExInf,
+        exPast = verb.ExPast,
+        exPerf = verb.ExPerf,
     });
 });
 
@@ -327,6 +356,66 @@ app.MapPost("/api/reset", () =>
     return Results.Ok(new { message = "Reset." });
 });
 
+// POST /api/speak — ElevenLabs proxy (avoids browser CORS)
+app.MapPost("/api/speak", async (HttpContext ctx) =>
+{
+    const string apiKey = "c5de07bdb7b23bec696759bf7f757741c1db9795394ad4b20d0ab56a6ac983ec";
+    const string voiceId = "pBZVCk298iJlHAcHQwLr"; // George — British Male
+    const string model = "eleven_v3";
+
+    var opts = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+    SpeakRequest? body;
+    try { body = await JsonSerializer.DeserializeAsync<SpeakRequest>(ctx.Request.Body, opts); }
+    catch { ctx.Response.StatusCode = 400; await ctx.Response.WriteAsync("Bad JSON"); return; }
+
+    if (string.IsNullOrWhiteSpace(body?.Text))
+    { ctx.Response.StatusCode = 400; await ctx.Response.WriteAsync("No text"); return; }
+
+    var clean = body.Text.Split('/')[0].Trim();
+    Console.WriteLine($"[speak] '{clean}'");
+
+    using var http = new HttpClient();
+    http.DefaultRequestHeaders.Add("xi-api-key", apiKey);
+    http.DefaultRequestHeaders.Add("Accept", "audio/mpeg");
+
+    var payload = JsonSerializer.Serialize(new
+    {
+        text = clean,
+        model_id = model,
+        voice_settings = new { stability = 0.4, similarity_boost = 0.8, speed = 0.85 }
+    });
+
+    HttpResponseMessage elResp;
+    try
+    {
+        elResp = await http.PostAsync(
+            $"https://api.elevenlabs.io/v1/text-to-speech/{voiceId}",
+            new StringContent(payload, System.Text.Encoding.UTF8, "application/json"));
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"[speak] error: {ex.Message}");
+        ctx.Response.StatusCode = 502;
+        await ctx.Response.WriteAsync("Network error");
+        return;
+    }
+
+    if (!elResp.IsSuccessStatusCode)
+    {
+        var err = await elResp.Content.ReadAsStringAsync();
+        Console.WriteLine($"[speak] ElevenLabs {elResp.StatusCode}: {err}");
+        ctx.Response.StatusCode = 502;
+        await ctx.Response.WriteAsync($"ElevenLabs {elResp.StatusCode}");
+        return;
+    }
+
+    var audio = await elResp.Content.ReadAsByteArrayAsync();
+    Console.WriteLine($"[speak] OK {audio.Length} bytes");
+    ctx.Response.ContentType = "audio/mpeg";
+    ctx.Response.ContentLength = audio.Length;
+    await ctx.Response.Body.WriteAsync(audio);
+});
+
 app.Run("http://localhost:5000");
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -342,8 +431,9 @@ static bool CheckAnswer(string? input, string correct)
 
 // ── Models ────────────────────────────────────────────────────────────────────
 
-record Verb(string Base, string PastSimple, string PastParticiple);
+record Verb(string Base, string PastSimple, string PastParticiple, string ExInf, string ExPast, string ExPerf);
 record SubmitRequest(string? Verb, string? PastSimple, string? PastParticiple, int? HintsUsed);
+record SpeakRequest(string? Text);
 record AchievementDef(string Id, string Name, string Description);
 
 class VerbProgress

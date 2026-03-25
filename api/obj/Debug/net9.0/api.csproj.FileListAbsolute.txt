@@ -29,4 +29,5 @@
 /Users/ivan/Desktop/IrregularVerb2/api/obj/Debug/net9.0/ref/api.dll
 /Users/ivan/Desktop/IrregularVerb2/api/bin/Debug/net9.0/progress.json
 /Users/ivan/Desktop/IrregularVerb2/api/bin/Debug/net9.0/global.json
-/Users/ivan/Desktop/IrregularVerb2/api/obj/Debug/net9.0/compressed/ro3ql4fcli-{0}-piinmdyo3h-piinmdyo3h.gz
+/Users/ivan/Desktop/IrregularVerb2/api/obj/Debug/net9.0/api.sourcelink.json
+/Users/ivan/Desktop/IrregularVerb2/api/obj/Debug/net9.0/compressed/ro3ql4fcli-{0}-ht4jsznir1-ht4jsznir1.gz
